@@ -1,5 +1,5 @@
 
-# ReCircuit ♻️
+# ReCircuit
 
 **Give old electronics a second life.**
 
@@ -372,10 +372,6 @@ Hours, collection policies, and accepted electronics can change. Always verify i
 Our hackathon demonstration follows one recovered USB mouse through the entire ReCircuit workflow.
 
 The program identified the mouse, broke it down into an exploded view for further insights/navigation, and then suggested what the user could keep and discard safely.
-
-The project demonstrates a simple idea:
-
-**An electronic device doesn't have to reach the end of its useful life just because its original purpose has ended.**
 
 ---
 
