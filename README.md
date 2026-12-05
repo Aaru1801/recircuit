@@ -259,5 +259,3 @@ ReCircuit is intended as an informational tool and does not replace professional
 **Project:** ReCircuit
 
 **Repository:** [github.com/Aaru1801/recircuit](https://github.com/Aaru1801/recircuit)
-
-ReCircuit explores how AI can make electronics reuse and responsible e-waste disposal more accessible, helping people understand what they have before throwing it away.
