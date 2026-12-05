@@ -1,8 +1,6 @@
 # ReCircuit
 
-Turn old electronics into something your city can use. Point a camera at an old wired mouse, find the scroll
-wheel, prove it still works, generate a 3D-printable (or cardboard) housing that turns it into a **dial**, and
-plug it into a laptop so anyone can turn the wheel to explore a map of **Oakville**.
+Turn old electronics into something your city can use. Point a camera at any piece of e-waste, find what could be wrong with it, test if it still works, and find e-waste processing facilities nearby to drop it off!
 
 ## Hack the Ridge 2026 · City Sustainability
 
