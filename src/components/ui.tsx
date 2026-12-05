@@ -10,7 +10,7 @@ const VARIANTS: Record<Variant, string> = {
   primary:
     "bg-ink text-shell shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_1px_2px_rgb(0_0_0/0.4)] hover:bg-white hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_8px_30px_-8px_rgb(217_140_95/0.5)]",
   secondary: "bg-raise text-text ring-1 ring-inset ring-text/12 hover:bg-[#1a1a1d] hover:ring-text/20",
-  ghost: "text-text/65 hover:bg-text/[0.06] hover:text-text",
+  ghost: "text-text/70 hover:bg-text/[0.06] hover:text-text",
 };
 
 export function Arrow() {
@@ -66,21 +66,45 @@ export const FLOW = [
 export function Trace({ active }: { active: string }) {
   const idx = FLOW.findIndex((f) => f.id === active);
   return (
-    <nav className="flex items-center" aria-label="Steps">
-      {FLOW.map((f, i) => (
-        <Fragment key={f.id}>
-          {i > 0 && <span className={`h-px w-6 transition-colors duration-500 lg:w-10 ${i <= idx ? "bg-cu" : "bg-text/15"}`} />}
-          <a href={`#/app/${f.id}`} className="group flex items-center gap-2 rounded-md px-1.5 py-1">
-            <span
-              className={`h-2.5 w-2.5 rounded-full border transition-all duration-300 ${
-                i < idx ? "border-cu bg-cu" : i === idx ? "via-on border-cu bg-shell" : "border-text/25 bg-shell group-hover:border-text/50"
-              }`}
-            />
-            <span className={`hidden text-[13px] sm:inline ${i === idx ? "text-text" : "text-text/45 group-hover:text-text/80"}`}>{f.label}</span>
-          </a>
-        </Fragment>
-      ))}
+    <nav className="flex items-center gap-1 rounded-full bg-text/[0.05] p-1 ring-1 ring-inset ring-text/[0.08]" aria-label="Steps">
+      {FLOW.map((f, i) => {
+        const on = i === idx, done = i < idx;
+        return (
+          <Fragment key={f.id}>
+            {i > 0 && <span className={`hidden h-px w-4 sm:block ${i <= idx ? "bg-cu/70" : "bg-text/15"}`} />}
+            <a href={`#/app/${f.id}`} aria-current={on ? "step" : undefined}
+              className={`flex h-8 items-center gap-2 rounded-full pl-1.5 pr-3.5 text-[13px] transition-all duration-300 ${on ? "bg-raise text-text shadow-[0_1px_2px_rgb(0_0_0/.6),inset_0_1px_0_rgb(255_255_255/.06)] ring-1 ring-inset ring-text/10" : "text-text/60 hover:text-text"}`}>
+              <span className={`grid h-5 w-5 place-items-center rounded-full font-mono text-[10px] transition-colors ${on ? "bg-cu text-shell" : done ? "bg-cu/20 text-cu" : "bg-text/10 text-text/60"}`}>
+                {done ? <Icon name="check" className="h-3 w-3" /> : i + 1}
+              </span>
+              <span className="hidden sm:inline">{f.label}</span>
+            </a>
+          </Fragment>
+        );
+      })}
     </nav>
+  );
+}
+
+const ICONS = {
+  camera: "M2.5 5.5h2.2l1.2-1.8h4.2l1.2 1.8h2.2v7.3h-11zM8 11.3a2.3 2.3 0 1 0 0-4.6 2.3 2.3 0 0 0 0 4.6z",
+  upload: "M8 10.5V3m0 0L5 6m3-3 3 3M3 10v2.5h10V10",
+  check: "M3.5 8.5 6.5 11.5 12.5 4.5",
+  chevron: "M6 4l4 4-4 4",
+  phone: "M5 1.8h6v12.4H5zM7.2 12.2h1.6",
+  mouse: "M8 1.8a4 4 0 0 1 4 4v4.4a4 4 0 0 1-8 0V5.8a4 4 0 0 1 4-4zM8 1.8v3.6",
+  pin: "M8 14.2s4.5-4.1 4.5-7.4a4.5 4.5 0 0 0-9 0c0 3.3 4.5 7.4 4.5 7.4zM8 8.3a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z",
+  scan: "M2.5 5.5v-3h3M10.5 2.5h3v3M13.5 10.5v3h-3M5.5 13.5h-3v-3M5 8h6",
+  close: "M4 4l8 8M12 4l-8 8",
+  info: "M8 14A6 6 0 1 0 8 2a6 6 0 0 0 0 12zM8 7.2v3.6M8 5.2v.1",
+  warn: "M8 2.2 14.3 13H1.7zM8 6.5v3M8 11.3v.1",
+} as const;
+
+export function Icon({ name, className = "h-4 w-4" }: { name: keyof typeof ICONS; className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" className={className} fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d={ICONS[name]} />
+    </svg>
   );
 }
 
@@ -124,13 +148,18 @@ export function Dots({ n, of = 3 }: { n: number; of?: number }) {
   );
 }
 
-/** Page header: one serif line, one plain sentence. */
-export function PageHead({ title, sub, aside }: { title: ReactNode; sub?: ReactNode; aside?: ReactNode }) {
+/** Page header: eyebrow, one serif line, one plain sentence. */
+export function PageHead({ eyebrow, title, sub, aside }: { eyebrow?: ReactNode; title: ReactNode; sub?: ReactNode; aside?: ReactNode }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-4">
+    <div className="flex flex-wrap items-end justify-between gap-6">
       <div>
-        <h1 className="font-display text-[40px] leading-[1.05] tracking-tight md:text-[48px]">{title}</h1>
-        {sub && <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-text/55">{sub}</p>}
+        {eyebrow && (
+          <div className="mb-3 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-cu">
+            <span className="h-px w-6 bg-cu/60" />{eyebrow}
+          </div>
+        )}
+        <h1 className="max-w-3xl font-display text-[40px] leading-[1.02] tracking-tight md:text-[54px]">{title}</h1>
+        {sub && <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-text/65">{sub}</p>}
       </div>
       {aside}
     </div>

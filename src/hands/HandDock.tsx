@@ -109,10 +109,10 @@ function Dock({ mode, controls, onCapture }: { mode: DockMode; controls: Mutable
 
   if (!on) {
     return (
-      <button type="button" onClick={() => toggle(true)}
-        className="fixed bottom-6 right-6 z-[950] flex items-center gap-3 rounded-full border border-text/12 bg-shell/90 py-2 pl-3 pr-4 text-[13px] shadow-[0_20px_60px_-20px_rgb(0_0_0/.9)] backdrop-blur-md transition-colors hover:border-cu/60">
+      <button type="button" onClick={() => toggle(true)} aria-label="Turn on hand tracking" title="Hand tracking: control the scan and 3D model with your hands"
+        className="group fixed bottom-6 right-6 z-[950] flex h-12 items-center gap-0 rounded-full bg-shell/90 pl-3.5 pr-3.5 text-[13px] shadow-[0_20px_60px_-20px_rgb(0_0_0/.9)] ring-1 ring-inset ring-text/12 backdrop-blur-md transition-all hover:gap-2.5 hover:pr-4 hover:ring-cu/50">
         <HandIcon />
-        <span><span className="block font-medium">Hand tracking</span><span className="block text-[11px] text-text/50">Turn on the mini camera</span></span>
+        <span className="max-w-0 overflow-hidden whitespace-nowrap font-medium transition-all duration-300 group-hover:max-w-[160px]">Hand tracking</span>
       </button>
     );
   }
