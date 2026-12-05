@@ -11,3 +11,6 @@ dist/
 .DS_Store
 Thumbs.db
 *.log
+
+# local test photos for the dev-only ?photo= and ?fixture= links
+public/_test/

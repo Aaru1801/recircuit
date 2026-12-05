@@ -8,7 +8,7 @@ export interface State {
 }
 
 const INITIAL: State = { teardown: null };
-const KEY = "recircuit.v2";
+const KEY = "recircuit.v3"; // v3: teardowns carry real sizes, layers and the photo
 
 function load(): State {
   try {
@@ -26,10 +26,16 @@ interface Store {
 
 const Ctx = createContext<Store | null>(null);
 
-export function StoreProvider({ children }: { children: ReactNode }) {
-  const [s, set] = useState<State>(load);
+/** Without the photo and skin (the heavy part), for when localStorage is full. */
+const light = (s: State): State => ({ ...s, teardown: s.teardown && { ...s.teardown, photo: null, skin: null } });
+
+export function StoreProvider({ children, initial }: { children: ReactNode; initial?: Teardown | null }) {
+  const [s, set] = useState<State>(() => (initial ? { teardown: initial } : load()));
   useEffect(() => {
-    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* storage unavailable: fine */ }
+    try { localStorage.setItem(KEY, JSON.stringify(s)); }
+    catch {
+      try { localStorage.setItem(KEY, JSON.stringify(light(s))); } catch { /* storage unavailable: fine */ }
+    }
   }, [s]);
   return <Ctx.Provider value={{ s, setTeardown: (t) => set({ teardown: t }) }}>{children}</Ctx.Provider>;
 }

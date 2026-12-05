@@ -3,7 +3,7 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 /*
-  Scroll-driven teardown. progress 0→1:
+  Progress-driven teardown (the page decides what drives it). progress 0→1:
   0.00-0.18 the device turns in · 0.18-0.42 it comes apart, parts get labels
   0.42-0.68 parts are tested one by one · 0.68-1 it reassembles inside a copper housing and goes to work.
 */
@@ -211,6 +211,7 @@ export function HeroScene({ progress, device }: { progress: MutableRefObject<num
       if (!p.label) continue;
       const d = document.createElement("div");
       d.className = "hero-label";
+      d.style.opacity = "0"; // hidden until the first frame places it
       d.innerHTML = `<span class="hl-dot"></span><span class="hl-line"></span><span class="hl-text"><b>${p.label}</b><i data-tone="pending">identifying…</i></span>`;
       lh.appendChild(d);
       labelEls.set(p, d);
@@ -236,12 +237,17 @@ export function HeroScene({ progress, device }: { progress: MutableRefObject<num
     const tmp = new THREE.Vector3();
     const clock = new THREE.Clock();
 
+    // reduced motion: no idle sway, no pointer parallax, progress applied without easing
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     const loop = () => {
-      const t = clock.getElapsedTime();
-      smooth += (progress.current - smooth) * 0.1;
+      const t = calm ? 0 : clock.getElapsedTime();
+      smooth += (progress.current - smooth) * (calm ? 1 : 0.1);
       const p = smooth;
-      pointer.x += (pointer.tx - pointer.x) * 0.06;
-      pointer.y += (pointer.ty - pointer.y) * 0.06;
+      if (!calm) {
+        pointer.x += (pointer.tx - pointer.x) * 0.06;
+        pointer.y += (pointer.ty - pointer.y) * 0.06;
+      }
 
       const explode = sstep(0.16, 0.4, p) * (1 - sstep(0.68, 0.86, p));
       const testT = (p - 0.42) / 0.24;
@@ -257,12 +263,14 @@ export function HeroScene({ progress, device }: { progress: MutableRefObject<num
         rig.g.scale.setScalar(sc * (k === "phone" ? 1 : 1.1));
       });
 
-      // one full turn over the story, so it ends screen-forward on the scan result
-      pivot.rotation.y = -0.55 + p * (Math.PI * 2 + 0.25) +pointer.x * 0.35 + Math.sin(t * 0.5) * 0.06 * (1 - explode);
+      // a slow quarter view from the front, so the separated layers read as a stack
+      pivot.rotation.y = -0.9 + p * 0.4 + pointer.x * 0.35 + Math.sin(t * 0.5) * 0.06 * (1 - explode);
       pivot.rotation.x = 0.12 + pointer.y * 0.18 + Math.sin(t * 0.7) * 0.03;
       pivot.position.y = Math.sin(t * 0.9) * 0.25;
+      pivot.position.x = -3.5; // leaves room for the labels, which open to the right
 
       for (const rig of [phone, mouse]) {
+        const placed: { x: number; y: number }[] = [];
         rig.parts.forEach((part, i) => {
           tmp.copy(part.off).multiplyScalar(explode);
           part.obj.position.copy(part.base).add(tmp);
@@ -277,7 +285,10 @@ export function HeroScene({ progress, device }: { progress: MutableRefObject<num
           part.obj.localToWorld(a);
           a.project(camera);
           const x = (a.x * 0.5 + 0.5) * el.parentElement!.clientWidth;
-          const y = (-a.y * 0.5 + 0.5) * el.parentElement!.clientHeight;
+          let y = (-a.y * 0.5 + 0.5) * el.parentElement!.clientHeight;
+          // two labels that would sit on top of each other: move the later one below
+          for (const q of placed) if (Math.abs(q.x - x) < 170 && Math.abs(q.y - y) < 46) y = q.y + 46;
+          placed.push({ x, y });
           el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
           const tested = testT > labIdx / 4;
           const tag = el.querySelector("i")!;
@@ -297,15 +308,40 @@ export function HeroScene({ progress, device }: { progress: MutableRefObject<num
       }
 
       renderer.render(scene, camera);
-      raf = requestAnimationFrame(loop);
+      raf = running ? requestAnimationFrame(loop) : 0;
     };
-    loop();
+
+    // render only while the canvas is on screen and the tab is visible
+    let running = false;
+    let onScreen = true;
+    const sync = () => {
+      const want = onScreen && !document.hidden;
+      if (want === running) return;
+      running = want;
+      if (want) loop();
+      else cancelAnimationFrame(raf);
+    };
+    const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); });
+    io.observe(el);
+    document.addEventListener("visibilitychange", sync);
+    sync();
 
     return () => {
+      running = false;
       cancelAnimationFrame(raf);
+      io.disconnect();
+      document.removeEventListener("visibilitychange", sync);
       ro.disconnect();
       window.removeEventListener("pointermove", onMove);
       labelEls.forEach((d) => d.remove());
+      scene.traverse((o) => {
+        const m = o as THREE.Mesh;
+        m.geometry?.dispose();
+        for (const mat of Array.isArray(m.material) ? m.material : m.material ? [m.material] : []) mat.dispose();
+      });
+      pcbTex.dispose();
+      scr.t.dispose();
+      scene.environment?.dispose();
       renderer.dispose();
       pmrem.dispose();
       el.removeChild(renderer.domElement);

@@ -7,9 +7,11 @@
     "dev": "vite --host",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host",
-    "dev:phone": "vite --host --mode phone"
+    "dev:phone": "vite --host --mode phone",
+    "check:layout": "esbuild scripts/check-layout.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/recircuit/check-layout.mjs && node node_modules/.cache/recircuit/check-layout.mjs"
   },
   "dependencies": {
+    "@lucasmarkes/hairline": "^0.5.1",
     "@mediapipe/tasks-vision": "^1.3.0",
     "leaflet": "^1.9.4",
     "react": "^18.3.1",

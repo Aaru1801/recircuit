@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type MutableRefObject } from "react";
-import { createPortal } from "react-dom";
 import { openCamera, stopStream } from "../camera";
 import type { ModelControls } from "../components/PartsModel3D";
 import { drawHandLandmarks, isTwoHandActive, pinchOf, PINCH_OFF, PINCH_ON, updateHandGesture, type HandGesture } from "./handTracking";
@@ -13,6 +12,12 @@ import { useHandTracker } from "./useHandTracker";
 
 export type DockMode = "capture" | "model" | "idle";
 const HOLD_MS = 900;
+// docked in the bottom-right corner of the stage it is rendered in (the nearest positioned parent),
+// so it never floats over the deck or the tab bar
+const DOCK = "absolute z-20 border border-line bg-shell";
+// idle (the dropzone, a scan in progress) tucks it inside the dropzone frame instead of on its border
+const SPOT: Record<DockMode, string> = { capture: "bottom-4 right-4", model: "bottom-4 right-4", idle: "bottom-8 right-8 sm:bottom-10 sm:right-10" };
+const RING = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cu";
 const PREF = "recircuit.hands";
 
 const GESTURE_LABEL: Record<string, string> = {
@@ -36,12 +41,7 @@ const HINT: Record<DockMode, string> = {
 function readPref() { try { return localStorage.getItem(PREF) === "on"; } catch { return false; } }
 function writePref(on: boolean) { try { localStorage.setItem(PREF, on ? "on" : "off"); } catch { /* fine */ } }
 
-/* Rendered into <body>: a transformed ancestor (the page fade-in) would otherwise pin "fixed" to the page, not the screen. */
-export function HandDock(props: { mode: DockMode; controls: MutableRefObject<ModelControls | null>; onCapture: () => void }) {
-  return createPortal(<Dock {...props} />, document.body);
-}
-
-function Dock({ mode, controls, onCapture }: { mode: DockMode; controls: MutableRefObject<ModelControls | null>; onCapture: () => void }) {
+export function HandDock({ mode, controls, onCapture }: { mode: DockMode; controls: MutableRefObject<ModelControls | null>; onCapture: () => void }) {
   const [on, setOn] = useState(readPref);
   const [video, setVideo] = useState<HTMLVideoElement | null>(null);
   const [camReady, setCamReady] = useState(false);
@@ -110,9 +110,9 @@ function Dock({ mode, controls, onCapture }: { mode: DockMode; controls: Mutable
   if (!on) {
     return (
       <button type="button" onClick={() => toggle(true)} aria-label="Turn on hand tracking" title="Hand tracking: control the scan and 3D model with your hands"
-        className="glass group fixed bottom-[22px] right-6 z-[950] flex h-12 items-center gap-0 !rounded-full pl-3.5 pr-3.5 text-[13.5px] transition-all hover:gap-2.5 hover:pr-4 lg:right-[444px]">
+        className={`${DOCK} ${SPOT[mode]} group flex h-12 items-center gap-0 rounded-full px-3.5 text-[13px] text-text transition-colors duration-150 hover:gap-2 hover:bg-raise active:bg-line focus-visible:gap-2 ${RING}`}>
         <HandIcon />
-        <span className="max-w-0 overflow-hidden whitespace-nowrap font-medium transition-all duration-300 group-hover:max-w-[160px]">Hand tracking</span>
+        <span className="max-w-0 overflow-hidden whitespace-nowrap font-medium group-hover:max-w-[160px] group-focus-visible:max-w-[160px]">Hand tracking</span>
       </button>
     );
   }
@@ -121,16 +121,16 @@ function Dock({ mode, controls, onCapture }: { mode: DockMode; controls: Mutable
   const text = problem || (!camReady ? "Starting camera…" : status === "loading" ? "Loading hand model…" : label || "Show your hand");
 
   return (
-    <div className="glass fixed bottom-[22px] right-6 z-[950] w-[280px] overflow-hidden lg:right-[444px]">
-      <div className="flex items-center justify-between gap-2 px-3 py-2">
-        <span className="flex items-center gap-2 text-[12px] font-medium">
-          <span className={`h-2 w-2 rounded-full ${status === "tracking" ? (hands ? "bg-ok" : "bg-cu via-on") : problem ? "bg-warn" : "bg-text/30"}`} />
+    <div role="region" aria-label="Hand tracking" className={`${DOCK} ${SPOT[mode]} w-[260px] overflow-hidden rounded-[14px]`}>
+      <div className="flex items-center justify-between gap-2 py-1 pl-3 pr-1">
+        <span className="flex items-center gap-2 text-[13px] font-medium">
+          <span className={`h-2 w-2 rounded-full ${status === "tracking" ? (hands ? "bg-ok" : "bg-muted") : problem ? "bg-warn" : "bg-text/30"}`} />
           Hand tracking
-          {status === "tracking" && <span className="font-mono text-[10px] text-muted">{hands} {hands === 1 ? "hand" : "hands"}</span>}
+          {status === "tracking" && <span className="num text-[12px] text-muted">{hands} {hands === 1 ? "hand" : "hands"}</span>}
         </span>
-        <button type="button" onClick={() => toggle(false)} className="text-[11px] text-muted hover:text-text">Turn off</button>
+        <button type="button" onClick={() => toggle(false)} className={`h-9 rounded-lg px-2.5 text-[12px] text-muted transition-colors duration-150 hover:bg-raise hover:text-text active:bg-line max-md:h-11 ${RING}`}>Turn off</button>
       </div>
-      <div className={`relative aspect-[4/3] bg-black ${engaged ? "shadow-[inset_0_0_0_2px_#f0743e]" : ""}`}>
+      <div className={`relative aspect-[4/3] bg-black ${engaged ? "outline outline-2 -outline-offset-2 outline-cu" : ""}`}>
         <video ref={setVideo} autoPlay muted playsInline className="absolute inset-0 h-full w-full -scale-x-100 object-cover" />
         <canvas ref={canvas} className="absolute inset-0 h-full w-full -scale-x-100 object-cover" />
         {hold && (
@@ -140,9 +140,9 @@ function Dock({ mode, controls, onCapture }: { mode: DockMode; controls: Mutable
               strokeDasharray={2 * Math.PI * 26} strokeDashoffset={2 * Math.PI * 26 * (1 - hold.p)} transform="rotate(-90 32 32)" />
           </svg>
         )}
-        <span className={`absolute bottom-2 left-2 right-2 rounded-md px-2 py-1 text-[11px] leading-snug ${problem ? "bg-shell/90 text-warn" : engaged ? "bg-cu text-shell" : "bg-shell/80 text-text/85"}`}>{text}</span>
+        <span className={`absolute bottom-2 left-2 right-2 rounded-lg px-2 py-1 text-[12px] leading-snug ${problem ? "bg-shell/90 text-warn" : engaged ? "bg-cu text-shell" : "bg-shell/80 text-text/85"}`} aria-live="polite">{text}</span>
       </div>
-      <p className="px-3 py-2 text-[11px] leading-snug text-muted">{problem ? "Camera works in Chrome or Edge at localhost, not inside an app's preview pane." : HINT[mode]}</p>
+      <p className="px-3 py-2 text-[12px] leading-4 text-muted">{problem ? "Camera works in Chrome or Edge at localhost, not inside an app's preview pane." : HINT[mode]}</p>
     </div>
   );
 }

@@ -1,367 +1,376 @@
 import * as THREE from "three";
+import type { PartKind, TPart, Teardown } from "../teardown";
 
 /*
-  Realistic-looking procedural parts. Gemini only tells us a part's name, material, size and position;
-  we pick a builder from the name (screen, board, battery, lens, speaker, cable...) and model it in the
-  same style as the home-page phone: rounded extrusions, chips on boards, glass, brushed metal.
+  Procedural parts for the teardown. Gemini reports each part's kind, colour, shape, material and size;
+  a builder per kind models it from those, so the result looks like the scanned device and not a stock one.
 
-  Every builder works in a canonical frame: width u along x, height v along y, thickness t along z.
-  The caller rotates the group so z lines up with the part's thinnest real axis.
+  Every builder works in a canonical frame: u along x, v along y, t along z. `buildPart` picks which real
+  axis z stands for (the stack axis for housings and frames, the round axis for cylinders, else the
+  thinnest side) and turns the group to match. Canonical +z always points along the real + axis.
 */
 
-export type PartKind =
-  | "screen" | "battery" | "board" | "camera" | "speaker" | "mic" | "motor" | "fan" | "switch"
-  | "cable" | "port" | "wheel" | "shell-dome" | "shell" | "frame" | "antenna" | "capacitor"
-  | "heatsink" | "keys" | "lens" | "generic";
+type Mat = THREE.MeshPhysicalMaterial;
+type Axis = 0 | 1 | 2;
 
-const has = (s: string, ...w: string[]) => w.some((x) => s.includes(x));
+/* ---------- shared geometry ---------- */
 
-export function kindOf(name: string, material: string, bodyShape: string): PartKind {
-  const n = name.toLowerCase();
-  const m = material.toLowerCase();
-  if (has(n, "battery", "cell pack")) return "battery";
-  if (has(n, "display", "screen", "lcd", "oled", "touch glass", "touchscreen", "monitor panel")) return "screen";
-  if (has(n, "cable", "cord", "wire", "lead")) return "cable";
-  if (has(n, "wheel", "encoder", "knob", "dial")) return "wheel";
-  if (has(n, "camera", "webcam")) return "camera";
-  if (has(n, "lens", "prism", "optical sensor", "optical")) return "lens";
-  if (has(n, "speaker", "earpiece", "buzzer", "driver")) return "speaker";
-  if (has(n, "microphone", "mic")) return "mic";
-  if (has(n, "fan", "blower")) return "fan";
-  if (has(n, "motor", "vibrat", "haptic")) return "motor";
-  if (has(n, "switch", "button", "trigger")) return "switch";
-  if (has(n, "keyboard", "keycap", "keys", "keypad")) return "keys";
-  if (has(n, "port", "connector", "jack", "socket", "usb-c", "usb c", "charging")) return "port";
-  if (has(n, "antenna", "coil", "nfc")) return "antenna";
-  if (has(n, "capacitor")) return "capacitor";
-  if (has(n, "heatsink", "heat sink", "cooler")) return "heatsink";
-  if (has(n, "board", "pcb", "motherboard", "logic", "controller", "chip", "processor", "module")) return "board";
-  if (has(n, "frame", "chassis", "bracket", "midframe", "mid-frame")) return "frame";
-  if (has(n, "shell", "housing", "case", "casing", "cover", "enclosure", "body", "lid", "base", "bezel")) {
-    return bodyShape === "rounded" && !has(n, "base", "bottom") ? "shell-dome" : "shell";
-  }
-  if (has(m, "pcb", "fr4")) return "board";
-  return "generic";
+// unit shapes, scaled per mesh, so a board full of chips costs one geometry
+const BOX = new THREE.BoxGeometry(1, 1, 1);
+const CYL = new THREE.CylinderGeometry(0.5, 0.5, 1, 28).rotateX(Math.PI / 2); // axis along z
+
+function box(m: THREE.Material, w: number, h: number, d: number, x = 0, y = 0, z = 0) {
+  const o = new THREE.Mesh(BOX, m);
+  o.scale.set(w, h, d);
+  o.position.set(x, y, z);
+  return o;
+}
+function can(m: THREE.Material, du: number, dv: number, len: number, x = 0, y = 0, z = 0) {
+  const o = new THREE.Mesh(CYL, m);
+  o.scale.set(du, dv, len);
+  o.position.set(x, y, z);
+  return o;
+}
+const std = (color: string, metalness: number, roughness: number) => new THREE.MeshStandardMaterial({ color, metalness, roughness });
+
+/** Trace a rounded rectangle centred on the origin. */
+function rr<T extends THREE.Path>(s: T, w: number, h: number, r: number): T {
+  const x = -w / 2, y = -h / 2, q = Math.max(0.001, Math.min(r, w / 2 - 0.001, h / 2 - 0.001));
+  s.moveTo(x + q, y); s.lineTo(x + w - q, y); s.quadraticCurveTo(x + w, y, x + w, y + q);
+  s.lineTo(x + w, y + h - q); s.quadraticCurveTo(x + w, y + h, x + w - q, y + h);
+  s.lineTo(x + q, y + h); s.quadraticCurveTo(x, y + h, x, y + h - q);
+  s.lineTo(x, y + q); s.quadraticCurveTo(x, y, x + q, y);
+  return s;
 }
 
-/* ---------- shared geometry and textures ---------- */
-
 export function roundedPlate(w: number, h: number, d: number, r: number) {
-  const rr = Math.max(0.01, Math.min(r, w / 2 - 0.001, h / 2 - 0.001));
-  const s = new THREE.Shape();
-  const x = -w / 2, y = -h / 2;
-  s.moveTo(x + rr, y); s.lineTo(x + w - rr, y); s.quadraticCurveTo(x + w, y, x + w, y + rr);
-  s.lineTo(x + w, y + h - rr); s.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
-  s.lineTo(x + rr, y + h); s.quadraticCurveTo(x, y + h, x, y + h - rr);
-  s.lineTo(x, y + rr); s.quadraticCurveTo(x, y, x + rr, y);
-  const bev = Math.min(0.06, d / 3, rr / 2);
-  const depth = Math.max(0.005, d - bev * 2);
-  const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: 3, curveSegments: 14 });
+  const q = Math.max(0.001, Math.min(r, w / 2 - 0.001, h / 2 - 0.001));
+  const bev = Math.min(0.04, d / 3, q / 2);
+  const depth = Math.max(0.004, d - bev * 2);
+  const g = new THREE.ExtrudeGeometry(rr(new THREE.Shape(), w, h, q), { depth, bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: 2, curveSegments: 8 });
   g.translate(0, 0, -depth / 2);
-  g.computeVertexNormals();
   return g;
 }
 
-const texCache = new Map<string, THREE.Texture>();
-function canvasTex(key: string, size: number, paint: (g: CanvasRenderingContext2D, s: number) => void, repeat = 1) {
-  const hit = texCache.get(key);
-  if (hit) return hit;
-  const c = document.createElement("canvas");
-  c.width = c.height = size;
-  paint(c.getContext("2d")!, size);
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 4;
-  if (repeat !== 1) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repeat, repeat); }
-  texCache.set(key, t);
-  return t;
+/** A rounded rectangle with a rounded window cut out: frame rails and tub walls. */
+function ring(w: number, h: number, r: number, wall: number, depth: number) {
+  const s = rr(new THREE.Shape(), w, h, r);
+  s.holes.push(rr(new THREE.Path(), w - wall * 2, h - wall * 2, Math.max(0.001, r - wall)));
+  const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: false, curveSegments: 8 });
+  g.translate(0, 0, -depth / 2);
+  return g;
 }
 
-const pcbTex = () => canvasTex("pcb", 512, (g, s) => {
-  g.fillStyle = "#0f1a14"; g.fillRect(0, 0, s, s);
-  g.strokeStyle = "rgba(240,116,62,.7)"; g.lineWidth = 2.2; g.lineJoin = "round";
-  let seed = 7; const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
-  for (let i = 0; i < 60; i++) {
-    let x = Math.round(rnd() * 32) * 16, y = Math.round(rnd() * 32) * 16;
-    g.beginPath(); g.moveTo(x, y);
-    for (let k = 0; k < 5; k++) {
-      const d = Math.floor(rnd() * 4), l = 16 * (1 + Math.floor(rnd() * 5));
-      x += d === 0 ? l : d === 1 ? -l : d === 2 ? l * 0.7 : 0;
-      y += d === 3 ? l : d === 2 ? l * 0.7 : 0;
-      g.lineTo(x, y);
-    }
-    g.stroke();
-    g.fillStyle = "#facc15"; g.beginPath(); g.arc(x, y, 4, 0, Math.PI * 2); g.fill();
-  }
-  g.fillStyle = "rgba(236,236,236,.35)";
-  for (let i = 0; i < 40; i++) g.fillRect(rnd() * s, rnd() * s, 10, 3);
-});
+/** The photographed face: a flat rounded rectangle whose UVs span the whole image. */
+export function skinPlate(w: number, h: number, r: number) {
+  const g = new THREE.ShapeGeometry(rr(new THREE.Shape(), w, h, r), 8);
+  const pos = g.attributes.position, uv = g.attributes.uv;
+  for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getX(i) / w + 0.5, pos.getY(i) / h + 0.5);
+  return g;
+}
 
-const screenTex = () => canvasTex("screen", 512, (g, s) => {
-  const grd = g.createLinearGradient(0, 0, s, s);
-  grd.addColorStop(0, "#151a24"); grd.addColorStop(0.55, "#07080b"); grd.addColorStop(1, "#0d1018");
-  g.fillStyle = grd; g.fillRect(0, 0, s, s);
-  const glare = g.createLinearGradient(0, 0, s * 0.6, s * 0.6);
-  glare.addColorStop(0, "rgba(255,255,255,.10)"); glare.addColorStop(1, "rgba(255,255,255,0)");
-  g.fillStyle = glare; g.beginPath(); g.moveTo(0, 0); g.lineTo(s * 0.55, 0); g.lineTo(0, s * 0.8); g.fill();
-});
+/* ---------- colour and finish ---------- */
 
-const grilleTex = () => canvasTex("grille", 256, (g, s) => {
-  g.fillStyle = "#2a2a30"; g.fillRect(0, 0, s, s);
-  g.fillStyle = "#0b0b0d";
-  for (let y = 8; y < s; y += 16) for (let x = (y / 16) % 2 ? 16 : 8; x < s; x += 16) { g.beginPath(); g.arc(x, y, 4, 0, Math.PI * 2); g.fill(); }
-});
+const DEFAULT_COLOR: Record<PartKind, string> = {
+  screen: "#0b0c10", battery: "#b9bbc3", board: "#1d5c3a", camera: "#1c1c21", speaker: "#2a2a30", mic: "#9a9ba3", motor: "#a5a6ae",
+  fan: "#2b2b31", switch: "#26262c", cable: "#c9772e", port: "#c9cad1", wheel: "#1b1b1f", shell: "#3a3d44", frame: "#8d9098",
+  antenna: "#c9a24a", coil: "#c47a4a", capacitor: "#2c3e66", heatsink: "#a5a6ae", keys: "#1f1f24", lens: "#b8d4ff", drive: "#9fa3ab",
+  psu: "#8d9098", chip: "#15151a", generic: "#4a4d55",
+};
+const METAL_KINDS = new Set<PartKind>(["motor", "port", "heatsink", "frame", "psu", "drive", "mic", "coil", "antenna"]);
 
-const batteryTex = () => canvasTex("battery", 512, (g, s) => {
-  g.fillStyle = "#9b9ca4"; g.fillRect(0, 0, s, s);
-  g.fillStyle = "#1c1c22"; g.fillRect(s * 0.12, s * 0.3, s * 0.76, s * 0.4);
-  g.fillStyle = "#facc15"; g.font = `bold ${s * 0.07}px Inter, system-ui, -apple-system, sans-serif`; g.fillText("Li-ion", s * 0.18, s * 0.44);
-  g.fillStyle = "rgba(236,236,236,.7)"; g.font = `${s * 0.045}px "JetBrains Mono", ui-monospace, Menlo, monospace`;
-  g.fillText("3.85V  ·  DO NOT PUNCTURE", s * 0.18, s * 0.55); g.fillText("RECYCLE AT A DEPOT", s * 0.18, s * 0.63);
-});
+const FINISH: [RegExp, Partial<Mat>][] = [
+  [/alumin|steel|metal|magnes|titan|copper|brass|zinc|iron|nickel/, { metalness: 0.9, roughness: 0.34 }],
+  [/glass|sapphire|acrylic/, { metalness: 0.1, roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.05 }],
+  [/rubber|silicone|foam|fabric|paper/, { metalness: 0, roughness: 0.9 }],
+  [/plastic|abs|polycarb|nylon|pvc|resin/, { metalness: 0.05, roughness: 0.45, clearcoat: 0.3, clearcoatRoughness: 0.4 }],
+];
+const hsl = { h: 0, s: 0, l: 0 };
 
-/* ---------- materials ---------- */
-
-export function baseMaterial(kind: PartKind, material: string): THREE.MeshPhysicalMaterial {
-  const m = material.toLowerCase();
-  const mat = new THREE.MeshPhysicalMaterial({ color: "#2b2b31", roughness: 0.5, metalness: 0.1 });
-  if (has(m, "alumin", "steel", "metal", "magnesium", "titanium")) Object.assign(mat, { metalness: 0.9, roughness: 0.32 }), mat.color.set("#8d8e96");
-  else if (has(m, "copper")) Object.assign(mat, { metalness: 0.95, roughness: 0.3 }), mat.color.set("#c47a4a");
-  else if (has(m, "rubber", "silicone")) Object.assign(mat, { roughness: 0.92 }), mat.color.set("#18181b");
-  else if (has(m, "glass")) Object.assign(mat, { roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.04 }), mat.color.set("#0b0c10");
-  else if (has(m, "abs", "plastic", "polycarbonate")) Object.assign(mat, { roughness: 0.42, clearcoat: 0.4, clearcoatRoughness: 0.35 }), mat.color.set("#26262c");
-  if (kind === "frame" && !has(m, "plastic")) Object.assign(mat, { metalness: 0.88, roughness: 0.3 }), mat.color.set("#7e8089");
-  return mat;
+/** The part's own material: Gemini's colour (lifted when too dark for the dark stage) and a finish from its material text. */
+function partMaterial(p: TPart, t: Teardown): Mat {
+  const own = p.color ?? ((p.kind === "shell" || p.kind === "frame" || p.hollow) ? t.body_color : null) ?? DEFAULT_COLOR[p.kind];
+  const m = new THREE.MeshPhysicalMaterial({ color: own, roughness: 0.5, metalness: 0.05 });
+  m.color.getHSL(hsl, THREE.SRGBColorSpace);
+  // a screen is black glass when the device is off: a saturated colour is what was on the display in the photo
+  if (p.kind === "screen" && hsl.s > 0.25 && hsl.l > 0.12) { m.color.set(DEFAULT_COLOR.screen); m.color.getHSL(hsl, THREE.SRGBColorSpace); }
+  if (hsl.l < 0.12) m.color.setHSL(hsl.h, hsl.s, 0.12 + hsl.l * 0.4, THREE.SRGBColorSpace);
+  // the material named first is what the part is mostly made of
+  const text = p.material.toLowerCase();
+  let best = -1, at = Infinity;
+  FINISH.forEach(([re], i) => { const j = text.search(re); if (j >= 0 && j < at) { at = j; best = i; } });
+  if (p.kind === "screen" || p.kind === "lens") best = 1;
+  else if (p.kind === "board") best = -2;
+  if (best >= 0) Object.assign(m, FINISH[best][1]);
+  else if (best === -1 && METAL_KINDS.has(p.kind)) Object.assign(m, FINISH[0][1]);
+  return m;
 }
 
 /* ---------- builders (canonical frame: u × v × t) ---------- */
 
-type Build = (u: number, v: number, t: number, mat: THREE.MeshPhysicalMaterial) => THREE.Object3D[];
-const M = (g: THREE.BufferGeometry, m: THREE.Material) => new THREE.Mesh(g, m);
-const cyl = (r: number, len: number, seg = 40) => new THREE.CylinderGeometry(r, r, len, seg).rotateX(Math.PI / 2); // axis along z
-const corner = (u: number, v: number) => Math.min(u, v) * 0.14;
+interface Ctx {
+  u: number; v: number; t: number;
+  mat: Mat;
+  round: boolean; // Gemini says the part is a cylinder
+  r: number; // corner radius for plates
+  out: 1 | -1; // which way the part's outer face points along z
+  seed: number; // from the part id, for deterministic detail
+  small: boolean; // only a few centimetres across in real life
+  hollow: boolean; open: 1 | -1; wall: number; body: Teardown["body_shape"];
+}
+type Build = (c: Ctx) => THREE.Object3D[];
+
+const plate = (c: Ctx, r = c.r) => new THREE.Mesh(roundedPlate(c.u, c.v, c.t, r), c.mat);
+const dia = (c: Ctx) => Math.min(c.u, c.v);
+function lcg(seed: number) {
+  let s = (seed % 233280) + 7;
+  return () => (s = (s * 9301 + 49297) % 233280) / 233280;
+}
+
+/** The device's tub: a floor and walls, open on one side so the parts inside show when it lifts off. */
+function tub(c: Ctx): THREE.Object3D[] {
+  const s = c.open;
+  if (c.body === "dome") {
+    const g = new THREE.SphereGeometry(0.5, 40, 16, 0, Math.PI * 2, 0, Math.PI / 2).rotateX((-s * Math.PI) / 2);
+    // a plain half-ellipsoid leaves the corners of the footprint bare, so parts there poke through:
+    // square the footprint off (superellipse) and fill out the shoulders
+    const pos = g.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), y = pos.getY(i), rho = Math.hypot(x, y) * 2;
+      if (rho < 1e-4) continue;
+      const ca = Math.abs(x) * 2 / rho, sa = Math.abs(y) * 2 / rho;
+      const f = Math.pow(rho, -0.3) / Math.pow(ca ** 4 + sa ** 4, 0.25);
+      pos.setXY(i, x * f, y * f);
+    }
+    g.computeVertexNormals();
+    g.scale(c.u, c.v, c.t * 2).translate(0, 0, (s * c.t) / 2);
+    c.mat.side = THREE.DoubleSide;
+    return [new THREE.Mesh(g, c.mat)];
+  }
+  if (c.t <= c.wall * 2) return [plate(c)];
+  const floorZ = -s * (c.t / 2 - c.wall / 2);
+  if (c.body === "cylinder") {
+    const g = new THREE.CylinderGeometry(0.5, 0.5, 1, 40, 1, true).rotateX(Math.PI / 2).scale(c.u, c.v, c.t);
+    c.mat.side = THREE.DoubleSide;
+    return [new THREE.Mesh(g, c.mat), can(c.mat, c.u, c.v, c.wall, 0, 0, floorZ)];
+  }
+  const floor = new THREE.Mesh(roundedPlate(c.u, c.v, c.wall, c.r), c.mat);
+  floor.position.z = floorZ;
+  const walls = new THREE.Mesh(ring(c.u, c.v, c.r, c.wall, c.t - c.wall), c.mat);
+  walls.position.z = (s * c.wall) / 2;
+  return [floor, walls];
+}
 
 const builders: Record<PartKind, Build> = {
-  screen: (u, v, t, mat) => {
-    const glass = mat.clone(); Object.assign(glass, { roughness: 0.04, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.03 }); glass.color.set("#07080a");
-    const panel = M(roundedPlate(u, v, t, corner(u, v)), glass);
-    const disp = M(new THREE.PlaneGeometry(u * 0.92, v * 0.9), new THREE.MeshBasicMaterial({ map: screenTex(), toneMapped: false }));
-    disp.position.z = t / 2 + 0.006;
-    return [panel, disp];
+  screen: (c) => {
+    // glass slab with a thin bezel around a dark glossy panel
+    const bz = Math.max(0.04, dia(c) * 0.035);
+    const panel = new THREE.Mesh(skinPlate(c.u - bz * 2, c.v - bz * 2, Math.max(0.01, c.r - bz)), new THREE.MeshPhysicalMaterial({ color: "#06080d", roughness: 0.08, metalness: 0.4, clearcoat: 1, clearcoatRoughness: 0.04, side: THREE.DoubleSide }));
+    panel.position.z = c.out * (c.t / 2 + 0.006);
+    return [plate(c), panel];
   },
-  battery: (u, v, t, mat) => {
-    const m = mat.clone(); Object.assign(m, { metalness: 0.55, roughness: 0.4, map: batteryTex() }); m.color.set("#ffffff");
-    const body = M(roundedPlate(u, v, t, corner(u, v) * 0.6), m);
-    const tab = M(new THREE.BoxGeometry(u * 0.25, v * 0.12, t * 0.3), new THREE.MeshStandardMaterial({ color: "#c47a4a", metalness: 0.95, roughness: 0.3 }));
-    tab.position.set(0, v / 2 + v * 0.04, 0);
-    return [body, tab];
+  battery: (c) => {
+    c.mat.metalness = Math.max(c.mat.metalness, 0.55); c.mat.roughness = 0.42;
+    const label = std("#1c1c22", 0.1, 0.6), tab = std("#c47a4a", 0.9, 0.3);
+    if (c.round) return [can(c.mat, c.u, c.v, c.t * 0.94, 0, 0, -c.t * 0.03), can(label, c.u * 1.01, c.v * 1.01, c.t * 0.5), can(tab, c.u * 0.35, c.v * 0.35, c.t * 0.06, 0, 0, c.t * 0.47)];
+    const body = new THREE.Mesh(roundedPlate(c.u, c.v * 0.96, c.t, dia(c) * 0.07), c.mat);
+    body.position.y = -c.v * 0.02;
+    return [body, box(label, c.u * 0.72, c.v * 0.26, 0.01, 0, 0, c.out * (c.t / 2 + 0.004)), box(tab, c.u * 0.24, c.v * 0.05, c.t * 0.3, c.u * 0.18, c.v * 0.475, 0)];
   },
-  board: (u, v, t, mat) => {
-    const pcb = mat.clone(); Object.assign(pcb, { map: pcbTex(), roughness: 0.55, metalness: 0.2 }); pcb.color.set("#ffffff");
-    const th = Math.min(t, Math.max(0.05, Math.min(u, v) * 0.03));
-    const out: THREE.Object3D[] = [M(roundedPlate(u, v, th, corner(u, v) * 0.4), pcb)];
-    const chip = new THREE.MeshStandardMaterial({ color: "#111114", roughness: 0.35, metalness: 0.4 });
-    const shield = new THREE.MeshStandardMaterial({ color: "#b9bbc3", roughness: 0.25, metalness: 0.95 });
-    const spots: [number, number, number, number, THREE.Material][] = [[-0.22, 0.12, 0.3, 0.26, shield], [0.2, -0.15, 0.22, 0.2, chip], [0.26, 0.24, 0.14, 0.14, chip], [-0.25, -0.24, 0.18, 0.12, chip], [0.02, 0.3, 0.1, 0.08, chip]];
-    for (const [x, y, w, h, mm] of spots) {
-      const ch = Math.max(0.04, Math.min(t * 0.6, Math.min(u, v) * 0.05));
-      const c = M(new THREE.BoxGeometry(u * w, v * h, ch), mm);
-      c.position.set(x * u, y * v, th / 2 + ch / 2);
-      out.push(c);
-    }
-    return out;
-  },
-  camera: (u, v, t, mat) => {
-    const r = Math.min(u, v) * 0.45;
-    const housing = mat.clone(); Object.assign(housing, { metalness: 0.7, roughness: 0.3 }); housing.color.set("#1c1c21");
-    const lens = new THREE.MeshPhysicalMaterial({ color: "#0a1020", roughness: 0.02, clearcoat: 1, emissive: "#1d2a44", emissiveIntensity: 0.5 });
-    const ring = new THREE.MeshStandardMaterial({ color: "#c47a4a", metalness: 0.9, roughness: 0.25 });
-    const body = M(cyl(r, t), housing);
-    const glass = M(new THREE.SphereGeometry(r * 0.62, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(Math.PI / 2).scale(1, 1, 0.45), lens);
-    glass.position.z = t / 2;
-    const rim = M(new THREE.TorusGeometry(r * 0.7, r * 0.06, 12, 48), ring); rim.position.z = t / 2;
-    return [body, glass, rim];
-  },
-  lens: (u, v, t) => {
-    const r = Math.min(u, v) * 0.45;
-    const m = new THREE.MeshPhysicalMaterial({ color: "#b8d4ff", roughness: 0.02, transmission: 0.6, thickness: 0.5, clearcoat: 1, transparent: true, opacity: 0.85 });
-    return [M(cyl(r, t), m)];
-  },
-  speaker: (u, v, t, mat) => {
-    const m = mat.clone(); Object.assign(m, { map: grilleTex(), roughness: 0.6 }); m.color.set("#ffffff");
-    const body = M(roundedPlate(u, v, t, corner(u, v)), m);
-    const magnet = M(cyl(Math.min(u, v) * 0.3, t * 0.6), new THREE.MeshStandardMaterial({ color: "#8d8e96", metalness: 0.9, roughness: 0.3 }));
-    magnet.position.z = -t * 0.5;
-    return [body, magnet];
-  },
-  mic: (u, v, t, mat) => {
-    const r = Math.min(u, v) * 0.45;
-    const m = mat.clone(); Object.assign(m, { metalness: 0.85, roughness: 0.3 }); m.color.set("#9a9ba3");
-    const hole = M(new THREE.CircleGeometry(r * 0.3, 20), new THREE.MeshBasicMaterial({ color: "#050506" }));
-    hole.position.z = t / 2 + 0.005;
-    return [M(cyl(r, t), m), hole];
-  },
-  motor: (u, v, t, mat) => {
-    const r = Math.min(u, v) * 0.45;
-    const can = mat.clone(); Object.assign(can, { metalness: 0.9, roughness: 0.28 }); can.color.set("#a5a6ae");
-    const shaft = M(cyl(r * 0.12, t * 0.6), new THREE.MeshStandardMaterial({ color: "#dcdde2", metalness: 1, roughness: 0.2 }));
-    shaft.position.z = t * 0.75;
-    const weight = M(new THREE.CylinderGeometry(r * 0.5, r * 0.5, t * 0.25, 24, 1, false, 0, Math.PI).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: "#c47a4a", metalness: 0.9, roughness: 0.3 }));
-    weight.position.z = t * 1.0;
-    return [M(cyl(r, t), can), shaft, weight];
-  },
-  fan: (u, v, t, mat) => {
-    const r = Math.min(u, v) * 0.48;
-    const frame = M(new THREE.TorusGeometry(r * 0.92, r * 0.07, 12, 48), mat);
-    const hub = M(cyl(r * 0.25, t), mat);
-    const out: THREE.Object3D[] = [frame, hub];
-    const blade = new THREE.MeshStandardMaterial({ color: "#2b2b31", roughness: 0.5, side: THREE.DoubleSide });
-    for (let i = 0; i < 7; i++) {
-      const b = M(new THREE.PlaneGeometry(r * 0.62, r * 0.28), blade);
-      const a = (i / 7) * Math.PI * 2;
-      b.position.set(Math.cos(a) * r * 0.55, Math.sin(a) * r * 0.55, 0);
-      b.rotation.set(0.5, 0, a);
-      out.push(b);
-    }
-    return out;
-  },
-  switch: (u, v, t, mat) => {
-    const body = M(roundedPlate(u, v, t * 0.7, corner(u, v) * 0.5), mat);
-    const plunger = M(new THREE.BoxGeometry(u * 0.3, v * 0.3, t * 0.4), new THREE.MeshStandardMaterial({ color: "#d9d9de", roughness: 0.4 }));
-    plunger.position.z = t * 0.45;
-    return [body, plunger];
-  },
-  cable: (u, v, t, mat) => {
-    const rubber = mat.clone(); Object.assign(rubber, { roughness: 0.6, metalness: 0 }); rubber.color.set("#1d1d22");
-    const L = Math.max(u, v);
-    const pts = [new THREE.Vector3(-L / 2, 0, 0), new THREE.Vector3(-L / 6, L * 0.12, 0), new THREE.Vector3(L / 6, -L * 0.1, 0), new THREE.Vector3(L / 2 - L * 0.12, 0, 0)];
-    const r = Math.max(0.05, Math.min(u, v, t) * 0.18);
-    const tube = M(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 64, r, 12), rubber);
-    const plug = M(new THREE.BoxGeometry(L * 0.14, r * 4, r * 2.4), new THREE.MeshStandardMaterial({ color: "#2a2a30", roughness: 0.4 }));
-    plug.position.set(L / 2 - L * 0.05, 0, 0);
-    const tip = M(new THREE.BoxGeometry(L * 0.07, r * 3, r * 1.2), new THREE.MeshStandardMaterial({ color: "#c9cad1", metalness: 1, roughness: 0.22 }));
-    tip.position.set(L / 2 + L * 0.04, 0, 0);
-    return [tube, plug, tip];
-  },
-  port: (u, v, t) => {
-    const metal = new THREE.MeshStandardMaterial({ color: "#c9cad1", metalness: 1, roughness: 0.22 });
-    const shell = M(roundedPlate(u, v, t, Math.min(u, v) * 0.4), metal);
-    const slot = M(new THREE.BoxGeometry(u * 0.7, v * 0.4, 0.02), new THREE.MeshBasicMaterial({ color: "#050506" }));
-    slot.position.z = t / 2 + 0.005;
-    return [shell, slot];
-  },
-  wheel: (u, v, t, mat) => {
-    const r = Math.min(u, v) * 0.48;
-    const rubber = mat.clone(); Object.assign(rubber, { roughness: 0.9, metalness: 0 }); rubber.color.set("#1b1b1f");
-    const out: THREE.Object3D[] = [M(cyl(r, t, 48), rubber)];
-    const rib = new THREE.MeshStandardMaterial({ color: "#2c2c32", roughness: 0.8 });
-    for (let i = 0; i < 24; i++) {
-      const a = (i / 24) * Math.PI * 2;
-      const b = M(new THREE.BoxGeometry(r * 0.08, r * 0.14, t * 0.96), rib);
-      b.position.set(Math.cos(a) * r, Math.sin(a) * r, 0); b.rotation.z = a;
-      out.push(b);
-    }
-    const axle = M(cyl(r * 0.18, t * 1.4), new THREE.MeshStandardMaterial({ color: "#c47a4a", metalness: 0.9, roughness: 0.3 }));
-    out.push(axle);
-    return out;
-  },
-  "shell-dome": (u, v, t, mat) => {
-    // a smooth dome shell, open underneath: the top of a mouse or a remote
-    const g = new THREE.SphereGeometry(0.5, 64, 32, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(Math.PI / 2).scale(u, v, t * 2);
-    g.translate(0, 0, -t / 2);
-    const m = mat.clone(); m.side = THREE.DoubleSide;
-    return [M(g, m)];
-  },
-  shell: (u, v, t, mat) => [M(roundedPlate(u, v, t, corner(u, v)), mat)],
-  frame: (u, v, t, mat) => {
-    // a hollow frame: outer rounded plate minus an inner window
-    const rr = corner(u, v), wall = Math.min(u, v) * 0.07;
-    const s = new THREE.Shape();
-    const x = -u / 2, y = -v / 2;
-    s.moveTo(x + rr, y); s.lineTo(x + u - rr, y); s.quadraticCurveTo(x + u, y, x + u, y + rr); s.lineTo(x + u, y + v - rr);
-    s.quadraticCurveTo(x + u, y + v, x + u - rr, y + v); s.lineTo(x + rr, y + v); s.quadraticCurveTo(x, y + v, x, y + v - rr); s.lineTo(x, y + rr); s.quadraticCurveTo(x, y, x + rr, y);
-    const hole = new THREE.Path();
-    const hx = u / 2 - wall, hy = v / 2 - wall;
-    hole.moveTo(-hx, -hy); hole.lineTo(hx, -hy); hole.lineTo(hx, hy); hole.lineTo(-hx, hy); hole.lineTo(-hx, -hy);
-    s.holes.push(hole);
-    const g = new THREE.ExtrudeGeometry(s, { depth: t, bevelEnabled: true, bevelThickness: Math.min(0.04, t / 4), bevelSize: 0.03, bevelSegments: 2, curveSegments: 12 });
-    g.translate(0, 0, -t / 2);
-    return [M(g, mat)];
-  },
-  antenna: (u, v, t) => {
-    const m = new THREE.MeshStandardMaterial({ color: "#c47a4a", metalness: 0.95, roughness: 0.3 });
-    const out: THREE.Object3D[] = [];
-    for (let i = 0; i < 4; i++) {
-      const k = 1 - i * 0.18;
-      out.push(M(new THREE.TorusGeometry(Math.min(u, v) * 0.45 * k, Math.max(0.01, t * 0.3), 8, 48), m));
-    }
-    return out;
-  },
-  capacitor: (u, v, t) => {
-    const r = Math.min(u, v) * 0.45;
-    const can = new THREE.MeshStandardMaterial({ color: "#2c3e66", roughness: 0.35, metalness: 0.3 });
-    const top = M(new THREE.CircleGeometry(r, 32), new THREE.MeshStandardMaterial({ color: "#c9cad1", metalness: 1, roughness: 0.25 }));
-    top.position.z = t / 2 + 0.003;
-    return [M(cyl(r, t), can), top];
-  },
-  heatsink: (u, v, t) => {
-    const m = new THREE.MeshStandardMaterial({ color: "#a5a6ae", metalness: 0.9, roughness: 0.35 });
-    const base = M(new THREE.BoxGeometry(u, v, t * 0.25), m); base.position.z = -t * 0.375;
-    const out: THREE.Object3D[] = [base];
-    const n = 9;
+  board: (c) => {
+    c.mat.roughness = 0.6; c.mat.metalness = 0.15;
+    const th = Math.min(c.t, Math.max(0.03, dia(c) * 0.03)), top = -c.t / 2 + th, room = c.t - th;
+    const out: THREE.Object3D[] = [box(c.mat, c.u, c.v, th, 0, 0, top - th / 2)];
+    if (room < 0.01) return out;
+    const chip = std("#15151a", 0.3, 0.4), shield = std("#b9bbc3", 0.9, 0.3), pad = std("#d8b24a", 0.9, 0.35);
+    const rnd = lcg(c.seed), n = 4 + (c.seed % 3);
+    // one chip per cell of a 3 × 2 grid, so they never overlap
     for (let i = 0; i < n; i++) {
-      const f = M(new THREE.BoxGeometry(u * 0.04, v, t * 0.75), m);
-      f.position.set(-u / 2 + (u / (n - 1)) * i, 0, t * 0.125);
-      out.push(f);
+      const w = (0.14 + rnd() * 0.12) * c.u, h = (0.18 + rnd() * 0.18) * c.v, hh = room * (0.45 + rnd() * 0.5);
+      const x = (((i % 3) + 0.5) / 3 - 0.5) * c.u + (rnd() - 0.5) * c.u * 0.04, y = (i < 3 ? -0.24 : 0.24) * c.v + (rnd() - 0.5) * c.v * 0.04;
+      out.push(box(i === 0 ? shield : chip, w, h, hh, x, y, top + hh / 2));
+    }
+    for (let i = 0; i < 5; i++) out.push(box(pad, c.u * 0.035, c.v * 0.035, room * 0.12, (rnd() - 0.5) * c.u * 0.86, (i % 2 ? 0.46 : -0.46) * c.v, top + room * 0.06));
+    return out;
+  },
+  camera: (c) => {
+    const d = dia(c), z = c.out * c.t * 0.5;
+    const glass = new THREE.MeshPhysicalMaterial({ color: "#101a30", roughness: 0.03, metalness: 0.2, clearcoat: 1 });
+    const body = c.round ? can(c.mat, c.u, c.v, c.t * 0.9, 0, 0, -c.out * c.t * 0.05) : plate(c, d * 0.2);
+    return [body, can(std("#9a9ba3", 0.9, 0.3), d * 0.74, d * 0.74, c.t * 0.08, 0, 0, z - c.out * c.t * 0.04), can(glass, d * 0.52, d * 0.52, c.t * 0.1, 0, 0, z - c.out * c.t * 0.03)];
+  },
+  speaker: (c) => {
+    const dark = std("#0c0c0f", 0.2, 0.7), z = c.out * (c.t / 2 + 0.003);
+    const out: THREE.Object3D[] = [c.round ? can(c.mat, c.u, c.v, c.t) : plate(c, dia(c) * 0.18)];
+    const long = c.u >= c.v, n = 5;
+    for (let i = 0; i < n; i++) {
+      const k = ((i + 0.5) / n - 0.5) * 0.7, w = c.round ? 0.62 * Math.sqrt(1 - (k / 0.5) ** 2) : 0.78;
+      out.push(long ? box(dark, c.u * w, c.v * 0.07, 0.008, 0, c.v * k, z) : box(dark, c.u * 0.07, c.v * w, 0.008, c.u * k, 0, z));
     }
     return out;
   },
-  keys: (u, v, t, mat) => {
-    const plate = M(roundedPlate(u, v, t * 0.4, corner(u, v) * 0.5), mat);
-    plate.position.z = -t * 0.3;
-    const cols = 12, rows = 4;
-    const kw = (u / cols) * 0.82, kh = (v / rows) * 0.8;
-    const geo = roundedPlate(kw, kh, t * 0.5, Math.min(kw, kh) * 0.2);
-    const keyMat = new THREE.MeshStandardMaterial({ color: "#1f1f24", roughness: 0.5 });
-    const inst = new THREE.InstancedMesh(geo, keyMat, cols * rows);
-    const mtx = new THREE.Matrix4();
-    let i = 0;
-    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-      mtx.makeTranslation(-u / 2 + (u / cols) * (c + 0.5), -v / 2 + (v / rows) * (r + 0.5), t * 0.15);
-      inst.setMatrixAt(i++, mtx);
-    }
-    return [plate, inst];
+  mic: (c) => [c.round ? can(c.mat, c.u, c.v, c.t) : plate(c, dia(c) * 0.15), can(std("#060608", 0.2, 0.6), dia(c) * 0.3, dia(c) * 0.3, 0.008, 0, 0, c.out * (c.t / 2 + 0.003))],
+  motor: (c) => {
+    const d = dia(c), shaft = std("#dcdde2", 1, 0.2);
+    if (!c.round) return [plate(c, d * 0.12), can(shaft, d * 0.3, d * 0.3, c.t * 0.1, 0, 0, c.out * c.t * 0.46)];
+    return [can(c.mat, c.u, c.v, c.t * 0.82, 0, 0, -c.t * 0.09), can(std("#2a2a30", 0.2, 0.5), c.u * 0.6, c.v * 0.6, c.t * 0.06, 0, 0, c.t * 0.35), can(shaft, d * 0.14, d * 0.14, c.t * 0.12, 0, 0, c.t * 0.44)];
   },
-  generic: (u, v, t, mat) => [M(roundedPlate(u, v, t, corner(u, v) * 0.6), mat)],
+  fan: (c) => {
+    const d = dia(c) * 0.96, tube = Math.min(c.t / 2, d * 0.04);
+    const out: THREE.Object3D[] = [new THREE.Mesh(new THREE.TorusGeometry(d / 2 - tube, tube, 6, 28), c.mat), can(c.mat, d * 0.28, d * 0.28, c.t * 0.9)];
+    const blade = std("#3a3a42", 0.1, 0.5);
+    for (let i = 0; i < 7; i++) {
+      const a = (i / 7) * Math.PI * 2, b = box(blade, d * 0.3, d * 0.13, c.t * 0.12, Math.cos(a) * d * 0.29, Math.sin(a) * d * 0.29, 0);
+      b.rotation.set(0.45, 0, a);
+      out.push(b);
+    }
+    return out;
+  },
+  switch: (c) => [box(c.mat, c.u, c.v, c.t * 0.72, 0, 0, -c.out * c.t * 0.14), box(std("#d9d9de", 0.1, 0.4), c.u * 0.3, c.v * 0.3, c.t * 0.26, 0, 0, c.out * c.t * 0.36)],
+  cable: (c) => {
+    const end = std("#2a2a30", 0.3, 0.45);
+    // a round lead, or a flat flex ribbon with a connector at each end
+    if (c.round) return [can(c.mat, c.u, c.v, c.t * 0.8, 0, 0, c.t * 0.1), can(end, c.u * 1.0, c.v * 1.0, c.t * 0.2, 0, 0, -c.t * 0.4)];
+    const long = c.u >= c.v, th = Math.min(c.t, Math.max(0.02, dia(c) * 0.08));
+    const e = long ? box(end, c.u * 0.08, c.v, c.t) : box(end, c.u, c.v * 0.08, c.t), f = e.clone();
+    e.position.set(long ? c.u * 0.46 : 0, long ? 0 : c.v * 0.46, 0);
+    f.position.copy(e.position).negate();
+    return [box(c.mat, long ? c.u * 0.92 : c.u * 0.86, long ? c.v * 0.86 : c.v * 0.92, th), e, f];
+  },
+  port: (c) => {
+    // metal shell with the socket cavity on its narrowest free face
+    const dark = std("#050506", 0.2, 0.6), d = dia(c);
+    return [plate(c, d * 0.28), new THREE.Mesh(skinPlate(c.u * 0.74, c.v * 0.5, d * 0.2), Object.assign(dark, { side: THREE.DoubleSide })).translateZ(c.out * (c.t / 2 + 0.004))];
+  },
+  wheel: (c) => [can(c.mat, c.u, c.v, c.t), can(std("#3a3a42", 0.1, 0.8), c.u * 1.02, c.v * 1.02, c.t * 0.3), can(std("#b9bbc3", 0.9, 0.3), c.u * 0.22, c.v * 0.22, c.t * 1.0)],
+  shell: (c) => (c.round ? [can(c.mat, c.u, c.v, c.t)] : [plate(c)]),
+  frame: (c) => {
+    const wall = Math.min(dia(c) * 0.3, Math.max(c.wall * 1.4, dia(c) * 0.045));
+    return [new THREE.Mesh(ring(c.u, c.v, c.r, wall, c.t), c.mat)];
+  },
+  antenna: (c) => {
+    const long = c.u >= c.v;
+    return [box(c.mat, c.u, c.v, Math.min(c.t, Math.max(0.02, dia(c) * 0.2))), box(std("#2a2a30", 0.2, 0.5), long ? c.u * 0.1 : c.u, long ? c.v : c.v * 0.1, c.t, long ? -c.u * 0.45 : 0, long ? 0 : -c.v * 0.45, 0)];
+  },
+  coil: (c) => {
+    const d = dia(c), tube = Math.min(c.t / 2, d * 0.035), out: THREE.Object3D[] = [];
+    for (let i = 0; i < 4; i++) {
+      const m = new THREE.Mesh(new THREE.TorusGeometry((d / 2 - tube) * (1 - i * 0.17), tube, 6, 32), c.mat);
+      m.scale.set(c.u / d, c.v / d, 1);
+      out.push(m);
+    }
+    return out;
+  },
+  capacitor: (c) => {
+    const top = std("#c9cad1", 0.9, 0.25), long = c.u >= c.v, n = c.round ? 1 : Math.max(1, Math.min(5, Math.round(Math.max(c.u, c.v) / dia(c))));
+    const out: THREE.Object3D[] = [], d = dia(c) * 0.94;
+    for (let i = 0; i < n; i++) {
+      const k = ((i + 0.5) / n - 0.5) * Math.max(c.u, c.v), x = long ? k : 0, y = long ? 0 : k;
+      out.push(can(c.mat, c.round ? c.u : d, c.round ? c.v : d, c.t * 0.94, x, y, -c.t * 0.03), can(top, d * 0.9, d * 0.9, c.t * 0.06, x, y, c.t * 0.47));
+    }
+    return out;
+  },
+  heatsink: (c) => {
+    const long = c.u >= c.v, L = Math.max(c.u, c.v), n = Math.max(5, Math.min(12, Math.round(L / Math.max(0.12, c.t * 0.5))));
+    const out: THREE.Object3D[] = [box(c.mat, c.u, c.v, c.t * 0.25, 0, 0, -c.out * c.t * 0.375)];
+    for (let i = 0; i < n; i++) {
+      const k = ((i + 0.5) / n - 0.5) * L;
+      out.push(long ? box(c.mat, (L / n) * 0.4, c.v, c.t * 0.75, k, 0, c.out * c.t * 0.125) : box(c.mat, c.u, (L / n) * 0.4, c.t * 0.75, 0, k, c.out * c.t * 0.125));
+    }
+    return out;
+  },
+  keys: (c) => {
+    const base = box(c.mat, c.u, c.v, c.t * 0.45, 0, 0, -c.out * c.t * 0.275);
+    const rows = Math.max(1, Math.min(6, Math.round(c.v / Math.max(0.3, c.u / 14)))), cols = Math.max(3, Math.min(15, Math.round((c.u / c.v) * rows)));
+    const cap = new THREE.MeshStandardMaterial({ roughness: 0.55, metalness: 0.05 });
+    cap.color.copy(c.mat.color).multiplyScalar(0.7).addScalar(0.01);
+    const inst = new THREE.InstancedMesh(BOX, cap, cols * rows);
+    const m = new THREE.Matrix4(), size = new THREE.Vector3((c.u / cols) * 0.84, (c.v / rows) * 0.82, c.t * 0.5), q = new THREE.Quaternion(), at = new THREE.Vector3();
+    for (let r = 0, i = 0; r < rows; r++) for (let k = 0; k < cols; k++) inst.setMatrixAt(i++, m.compose(at.set(-c.u / 2 + (c.u / cols) * (k + 0.5), -c.v / 2 + (c.v / rows) * (r + 0.5), c.out * c.t * 0.2), q, size));
+    return [base, inst];
+  },
+  lens: (c) => {
+    Object.assign(c.mat, { transparent: true, opacity: 0.8 });
+    return [c.round ? can(c.mat, c.u, c.v, c.t) : plate(c, dia(c) * 0.25)];
+  },
+  drive: (c) => {
+    const z = c.out * (c.t / 2 + 0.004);
+    // an M.2-style stick when small, else a metal box with a label
+    if (c.small) {
+      const long = c.u >= c.v, chip = std("#15151a", 0.3, 0.4);
+      const stick = box(Object.assign(c.mat, { metalness: 0.15, roughness: 0.6 }), c.u, c.v, c.t * 0.5, 0, 0, -c.out * c.t * 0.25);
+      return [stick, ...[-0.25, 0.1, 0.33].map((k) => box(chip, long ? c.u * 0.18 : c.u * 0.7, long ? c.v * 0.7 : c.v * 0.18, c.t * 0.45, long ? c.u * k : 0, long ? 0 : c.v * k, c.out * c.t * 0.22))];
+    }
+    return [plate(c, dia(c) * 0.04), box(std("#e6e6ea", 0.05, 0.7), c.u * 0.7, c.v * 0.5, 0.008, 0, 0, z)];
+  },
+  psu: (c) => {
+    const dark = std("#0c0c0f", 0.3, 0.6), long = c.u >= c.v, out: THREE.Object3D[] = [plate(c, dia(c) * 0.04)], z = c.out * (c.t / 2 + 0.004);
+    for (let i = 0; i < 6; i++) {
+      const k = ((i + 0.5) / 6 - 0.5) * 0.6;
+      out.push(long ? box(dark, c.u * 0.035, c.v * 0.6, 0.008, c.u * k, 0, z) : box(dark, c.u * 0.6, c.v * 0.035, 0.008, 0, c.v * k, z));
+    }
+    return out;
+  },
+  chip: (c) => [box(c.mat, c.u * 0.9, c.v * 0.9, c.t * 0.8, 0, 0, c.t * 0.1), box(std("#c9cad1", 0.9, 0.3), c.u, c.v, c.t * 0.18, 0, 0, -c.t * 0.41)],
+  generic: (c) => (c.round ? [can(c.mat, c.u, c.v, c.t)] : [plate(c, Math.min(c.r, dia(c) * 0.12))]),
 };
 
+/** Which real axis a part's canonical z stands for. */
+function partAxis(p: TPart, size: [number, number, number], stack: Axis): Axis {
+  if (p.hollow || p.kind === "frame") return stack;
+  if (p.shape === "cylinder") {
+    // the round axis is the one whose other two sides match best
+    const skew = (a: number, b: number) => Math.max(a, b) / Math.max(1e-6, Math.min(a, b));
+    const s = [skew(size[1], size[2]), skew(size[0], size[2]), skew(size[0], size[1])];
+    return s[0] <= s[1] && s[0] <= s[2] ? 0 : s[1] <= s[2] ? 1 : 2;
+  }
+  const m = Math.min(size[0], size[1], size[2]);
+  return size[stack] <= m * 1.001 ? stack : size[0] === m ? 0 : size[1] === m ? 1 : 2;
+}
+
 /**
- * Build a part that fits a box of size (sx, sy, sz) in scene units.
- * Returns a group centred on the origin; all meshes carry userData.id for picking.
+ * Build a part that fills a box of `size` scene units (`k` scene units per millimetre).
+ * Returns a group centred on the origin; every mesh carries userData.id for picking.
  */
-export function buildPart(id: string, kind: PartKind, size: [number, number, number], mat: THREE.MeshPhysicalMaterial): THREE.Group {
-  const [sx, sy, sz] = size;
-  const thin = sx <= sy && sx <= sz ? 0 : sy <= sz ? 1 : 2;
-  // canonical u × v × t, with t along the thinnest real axis
-  const [u, v, t] = thin === 0 ? [sz, sy, sx] : thin === 1 ? [sx, sz, sy] : [sx, sy, sz];
+export function buildPart(p: TPart, t: Teardown, size: [number, number, number], k: number): THREE.Group {
+  const stack = t.stack as Axis;
+  const ax = partAxis(p, size, stack);
+  const [u, v, th] = ax === 0 ? [size[2], size[1], size[0]] : ax === 1 ? [size[0], size[2], size[1]] : [size[0], size[1], size[2]];
+  const largest = Math.max(t.size.w, t.size.h, t.size.d);
+  // plates that span the device face get its real corner radius; smaller parts a modest one
+  const frac = ax === 0 ? p.d * p.h : ax === 1 ? p.w * p.d : p.w * p.h;
+  const spans = ax === stack && frac > 0.72;
+  const r = Math.min(Math.min(u, v) / 2, spans ? Math.max(0.02, t.corner_mm * k) : Math.min(u, v) * 0.1);
+  let seed = 0;
+  for (let i = 0; i < p.id.length; i++) seed = (seed * 31 + p.id.charCodeAt(i)) % 9973;
+  const c: Ctx = {
+    u, v, t: th, mat: partMaterial(p, t), round: p.shape === "cylinder", r, seed,
+    out: (ax === 0 ? p.x : ax === 1 ? p.y : p.z) < -1e-4 ? -1 : 1,
+    small: Math.max(p.mm.w, p.mm.h, p.mm.d) < 90 && Math.min(p.mm.w, p.mm.h, p.mm.d) < 5,
+    hollow: p.hollow, open: p.open, wall: Math.min(3, Math.max(0.6, largest * 0.012)) * k, body: t.body_shape,
+  };
   const inner = new THREE.Group();
-  builders[kind](u, v, t, mat).forEach((o) => inner.add(o));
-  if (thin === 0) inner.rotation.y = Math.PI / 2;
-  if (thin === 1) inner.rotation.x = -Math.PI / 2;
-  inner.traverse((o) => { if ((o as THREE.Mesh).isMesh) { o.userData.id = id; o.castShadow = true; } });
+  (p.hollow ? tub(c) : builders[p.kind](c)).forEach((o) => inner.add(o));
+  if (ax === 0) inner.rotation.y = Math.PI / 2;
+  if (ax === 1) inner.rotation.x = -Math.PI / 2;
+  inner.traverse((o) => { if ((o as THREE.Mesh).isMesh) o.userData.id = p.id; });
   const g = new THREE.Group();
   g.add(inner);
   return g;
 }
 
 /** Soft round shadow under the model, so it sits on the floor instead of floating. */
+let shadowTex: THREE.Texture | null = null;
 export function contactShadow(radius: number) {
-  const tex = canvasTex("shadow", 256, (g, s) => {
-    const grd = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+  if (!shadowTex) {
+    const c = document.createElement("canvas");
+    c.width = c.height = 128;
+    const g = c.getContext("2d")!, grd = g.createRadialGradient(64, 64, 0, 64, 64, 64);
     grd.addColorStop(0, "rgba(0,0,0,.55)"); grd.addColorStop(0.6, "rgba(0,0,0,.18)"); grd.addColorStop(1, "rgba(0,0,0,0)");
-    g.fillStyle = grd; g.fillRect(0, 0, s, s);
-  });
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(radius * 2, radius * 2), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+    g.fillStyle = grd; g.fillRect(0, 0, 128, 128);
+    shadowTex = new THREE.CanvasTexture(c);
+  }
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(radius * 2, radius * 2), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }));
   m.rotation.x = -Math.PI / 2;
   return m;
 }

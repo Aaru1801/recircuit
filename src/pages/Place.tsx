@@ -1,65 +1,59 @@
-import { DropoffMap } from "../components/DropoffMap";
-import { useState, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
+import { DropoffMap, type Take } from "../components/DropoffMap";
 import { Icon } from "../components/ui";
 import { useStore } from "../store";
 import { FATE, type Fate } from "../teardown";
+import "./place.css";
 
+const FATES: Fate[] = ["hazardous", "recycle", "reuse"];
 const WHERE: Record<Fate, string> = {
-  reuse: "Keep these, give them to a maker, or donate the working device (green pins).",
-  recycle: "Any store drop-off or the Halton depot takes these (white and orange pins).",
-  hazardous: "Take these to the Halton Waste Management Site (orange pin). Don't put batteries in the garbage.",
+  hazardous: "Needs a place that takes batteries and hazardous waste. Never the garbage.",
+  recycle: "Any electronics recycling drop-off takes these.",
+  reuse: "Keep these, pass them to a maker, or donate the device if it still works.",
 };
+// reusable parts stay with you, so only these two decide which places can take the device
+const NEED: Partial<Record<Fate, Take>> = { hazardous: "hazard", recycle: "recycle" };
 
 export function Place() {
   const { s } = useStore();
   const td = s.teardown;
-  const fates: Fate[] = ["hazardous", "recycle", "reuse"];
-  const [open, setOpen] = useState(() => window.innerWidth >= 768); // collapsed on phones so the map shows
+  const groups = td ? FATES.map((f) => ({ f, parts: td.parts.filter((p) => p.fate === f) })).filter((g) => g.parts.length) : [];
+  const needs = groups.flatMap((g) => NEED[g.f] ?? []);
 
-  // Plume's KPI glass, over the map: what your scan needs and where each kind goes
-  const overlay = td ? (
-    <div className="glass flex w-[330px] max-w-full flex-col gap-2.5 px-[18px] py-4">
-      <div className="flex items-center justify-between gap-2">
-        <p className="truncate text-[13px] font-medium text-muted">From your scan · {td.name}</p>
-        <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? "Collapse" : "Expand"} className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-muted hover:bg-raise hover:text-text">
-          <Icon name="chevron" className="chev h-3.5 w-3.5" />
-        </button>
+  const intro = td ? (
+    <section className="rc-needs" aria-label="What your scanned device needs">
+      <div className="flex items-baseline justify-between gap-3">
+        <h1 className="min-w-0 truncate text-[15px] font-semibold">Where your {td.name} goes</h1>
+        <a href="#/app/scan" className="shrink-0 text-[13px] text-muted underline decoration-line underline-offset-2 hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cu">View scan</a>
       </div>
-      <div className="kpi-big">{td.parts.length}<span>parts to place</span></div>
-      <div className="share-bar">
-        {fates.map((f) => <i key={f} style={{ width: `${(td.parts.filter((p) => p.fate === f).length / Math.max(1, td.parts.length)) * 100}%`, background: FATE[f].color }} />)}
-      </div>
-      <div className="expand" data-open={open}>
-        <div>
-          <ul className="flex flex-col gap-2 pt-1">
-            {fates.map((f) => {
-              const parts = td.parts.filter((p) => p.fate === f);
-              if (!parts.length) return null;
-              return (
-                <li key={f} className="verdict !gap-1 !bg-shell/70" style={{ "--c": FATE[f].color } as CSSProperties}>
-                  <span className="flex items-center justify-between text-[13px] font-semibold" style={{ color: FATE[f].color }}>{FATE[f].label}<span className="font-mono text-[12px]">{parts.length}</span></span>
-                  <span className="text-[12px] leading-snug text-[#d4d4d8]">{WHERE[f]}</span>
-                  <span className="text-[11.5px] leading-snug text-muted">{parts.map((p) => p.name).join(" · ")}</span>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </div>
-    </div>
+      <ul className="flex flex-col gap-3">
+        {groups.map(({ f, parts }) => {
+          const materials = [...new Set(parts.map((p) => p.material).filter(Boolean))];
+          return (
+            <li key={f} className="rc-needs-row" style={{ "--c": FATE[f].color } as CSSProperties}>
+              <i aria-hidden />
+              <span className="font-medium" style={{ color: FATE[f].color }}>{FATE[f].label}</span>
+              <span className="num text-[12px] text-muted">{parts.length} {parts.length === 1 ? "part" : "parts"}</span>
+              <span className="col-start-2 col-end-4 text-[#d4d4d8]">{WHERE[f]}</span>
+              <span className="col-start-2 col-end-4 text-[12.5px] text-muted">
+                {parts.map((p) => p.name).join(", ")}
+                {f === "hazardous" && materials.length > 0 && ` (${materials.join(", ")})`}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      {needs.includes("hazard") && <p className="text-[12.5px] leading-snug text-muted">Places that take the hazardous parts too are listed first and ringed in copper on the map.</p>}
+    </section>
   ) : (
-    <a href="#/app/scan" className="glass group flex w-[330px] max-w-full items-center gap-3 px-[18px] py-4">
-      <span className="flex-1">
-        <span className="block text-[15px] font-semibold tracking-[-0.01em]">Scan a device first</span>
-        <span className="block text-[13px] text-muted">We'll sort its parts and show where each one goes.</span>
-      </span>
-      <span className="grid h-9 w-9 place-items-center rounded-full bg-ink text-shell transition-transform group-hover:translate-x-0.5"><Icon name="chevron" className="h-4 w-4" /></span>
-    </a>
+    <section className="rc-needs" aria-label="No device scanned">
+      <h1 className="text-[15px] font-semibold">Where old electronics go</h1>
+      <p className="text-[13px] leading-snug text-muted">Scan a device and this page will tell you which of these places can take it, hazardous parts included.</p>
+      <a href="#/app/scan" className="inline-flex h-10 items-center gap-2 self-start rounded-full bg-cu px-4 text-[14px] font-medium text-shell transition-colors hover:bg-[#f58a5b] active:bg-cu-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cu max-md:h-11">
+        <Icon name="scan" className="h-4 w-4" />Scan a device
+      </a>
+    </section>
   );
 
-  return (
-    <div className="page-in">
-      <DropoffMap full overlay={overlay} />
-    </div>
-  );
+  return <DropoffMap full needs={needs} intro={intro} />;
 }

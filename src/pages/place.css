@@ -1,0 +1,49 @@
+/* Drop-off page and the map component it shares with the landing page. */
+
+/* Layout: map beside the list on desktop; on phones the map sits on top and the list is a sheet under it. */
+.rc-place { display: grid; grid-template-columns: minmax(0, 1fr); }
+/* z-index 0 keeps Leaflet's own z-indexes (up to 1000) under sticky page chrome */
+.rc-map { position: relative; z-index: 0; min-height: 420px; }
+.rc-list { display: flex; min-height: 0; flex-direction: column; background: var(--color-shell); border-top: 1px solid var(--color-line); max-height: 720px; }
+
+.rc-place-full .rc-map { position: sticky; top: 0; z-index: 0; height: 46vh; min-height: 280px; }
+.rc-place-full .rc-list { position: relative; z-index: 1; max-height: none; margin-top: -16px; border: 1px solid var(--color-line); border-bottom: 0; border-radius: 20px 20px 0 0; }
+/* the sheet overlaps the map by 16px; keep the zoom buttons and the attribution clear of it */
+.rc-place-full .rc-map .leaflet-bottom { bottom: 16px; }
+/* the grab line that says "this is a sheet" */
+.rc-place-full .rc-list::before { content: ""; align-self: center; flex: none; width: 36px; height: 4px; margin: 8px 0 0; border-radius: 9999px; background: var(--color-line); }
+
+@media (min-width: 1024px) {
+  .rc-place { grid-template-columns: minmax(0, 1fr) 380px; }
+  .rc-list { border-top: 0; border-left: 1px solid var(--color-line); }
+  .rc-place-full { height: 100vh; grid-template-columns: minmax(0, 1fr) 420px; }
+  .rc-place-full .rc-map { position: relative; height: auto; }
+  .rc-place-full .rc-list { height: 100vh; margin-top: 0; border: 0; border-left: 1px solid var(--color-line); border-radius: 0; }
+  .rc-place-full .rc-map .leaflet-bottom { bottom: 0; }
+  .rc-place-full .rc-list::before { display: none; }
+}
+
+/* Pins: a 44 px hit area around a flat ring in the place's kind colour. No glow; selection is size and fill. */
+.rc-pin { display: grid; width: 44px; height: 44px; place-items: center; cursor: pointer; }
+.rc-pin span { width: 14px; height: 14px; border-radius: 9999px; background: var(--color-shell); border: 3px solid var(--c); outline: 2px solid var(--color-shell); transition: transform .18s ease-out; }
+.rc-pin:hover span { transform: scale(1.2); }
+.rc-pin[data-on="true"] span { transform: scale(1.5); background: var(--c); }
+/* a place that takes everything the scanned device needs gets the copper ring */
+.rc-pin[data-fit="true"] span { outline: 2px solid var(--color-cu); outline-offset: 2px; }
+.leaflet-marker-icon:focus-visible .rc-pin span { outline: 2px solid var(--color-cu); outline-offset: 2px; }
+
+.rc-me { width: 16px; height: 16px; border-radius: 9999px; background: var(--color-cu); border: 3px solid var(--color-shell); outline: 1px solid var(--color-cu); }
+
+/* Map chrome that matches the shell */
+.rc-map .leaflet-bar a { width: 36px; height: 36px; line-height: 36px; }
+.rc-map .leaflet-bar a:hover { background: var(--color-raise) !important; }
+.rc-map .leaflet-bar a:focus-visible { outline: 2px solid var(--color-cu); outline-offset: 2px; }
+
+/* What the scanned device needs, at the top of the list */
+.rc-needs { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-bottom: 1px solid var(--color-line); }
+.rc-needs-row { display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; column-gap: 10px; align-items: baseline; font-size: 13px; line-height: 1.4; }
+.rc-needs-row > i { width: 8px; height: 8px; border-radius: 9999px; background: var(--c); align-self: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rc-pin span { transition: none; }
+}

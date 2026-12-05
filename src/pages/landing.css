@@ -1,0 +1,50 @@
+/* Hallmark: redesign of the landing page inside the branch's Plume tokens (dark, one copper accent, hairlines). */
+/* Critique: one idea per screen; the hero shows the product's own subject (a device coming apart), not decoration. */
+/* Hallmark · waive 26b · no form control and no aria-disabled on this page · every control here is a link to scan a device or see drop-offs, plus the shared phone and mouse switch */
+@reference "../index.css";
+
+.landing { overflow-x: clip; }
+.landing :focus-visible { outline: 2px solid var(--color-cu); outline-offset: 2px; }
+.landing-wrap { @apply mx-auto w-full max-w-[1120px] px-4 sm:px-6; }
+
+.landing-head { @apply sticky top-0 z-50 border-b border-line; background: color-mix(in srgb, var(--color-shell) 92%, transparent); backdrop-filter: blur(8px); }
+.landing-link { @apply inline-flex h-11 items-center rounded-lg px-3 text-[14px] text-muted transition-colors duration-150 md:h-9; }
+.landing-link:hover { @apply text-text; }
+.landing-link:active { @apply bg-raise; }
+
+.landing h1, .landing h2 { min-width: 0; overflow-wrap: break-word; text-wrap: balance; }
+.landing-h1 { @apply text-[40px] font-semibold leading-[1.05] tracking-[-0.035em] sm:text-[52px] lg:text-[60px]; }
+.landing-h2 { @apply text-[28px] font-semibold leading-[1.12] tracking-[-0.03em] sm:text-[36px]; }
+.landing-lede { @apply text-[17px] leading-relaxed text-muted; }
+
+/* the bench: a hairline panel that holds the 3D device */
+.landing-bench { @apply flex h-[360px] flex-col overflow-hidden rounded-[20px] border border-line bg-well sm:h-[440px] lg:h-[520px]; }
+.landing-bench-foot { @apply flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-line p-3; }
+/* on this page hairlines carry structure */
+.landing .hl-line { background: var(--color-line); }
+/* a narrow bench has no room for part labels beside the device */
+@media (max-width: 640px) { .landing .hero-label { display: none; } }
+
+.landing-steps { @apply grid gap-4 md:grid-cols-3; }
+.landing-step { @apply flex flex-col rounded-[14px] border border-line bg-well; }
+.landing-step-fig { @apply border-b border-line px-8 py-4 text-muted; }
+.landing-step-fig svg { max-width: 280px; margin-inline: auto; }
+.landing-step-body { @apply flex flex-1 flex-col gap-2 p-6; }
+.landing-step-n { @apply text-[13px] text-cu; }
+
+.landing-fates { @apply overflow-hidden rounded-[14px] border border-line bg-well; }
+.landing-fate { @apply grid gap-x-6 gap-y-1 border-t border-line p-6 first:border-t-0 sm:grid-cols-[160px_minmax(0,1fr)]; }
+.landing-fate-name { @apply flex items-center gap-3 text-[17px] font-semibold; }
+.landing-fate-name i { @apply h-3 w-3 flex-none rounded-[4px]; background: var(--c); }
+
+.landing-facts { @apply grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-4; }
+.landing-facts li { @apply border-t border-line pt-4 text-[15px] text-muted; }
+.landing-facts b { @apply block font-medium text-text; }
+
+.landing-foot { @apply border-t border-line py-8 text-[13px] leading-relaxed text-muted; }
+.landing-foot a { @apply underline decoration-line underline-offset-4 transition-colors duration-150; }
+.landing-foot a:hover { @apply text-text; }
+
+@media (prefers-reduced-motion: reduce) {
+  .landing *, .landing *::before, .landing *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
