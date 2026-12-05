@@ -1,0 +1,13 @@
+# secrets: the Gemini key lives here
+.env
+.env.local
+.env.*.local
+
+# dependencies and build output
+node_modules/
+dist/
+
+# editor / OS
+.DS_Store
+Thumbs.db
+*.log
