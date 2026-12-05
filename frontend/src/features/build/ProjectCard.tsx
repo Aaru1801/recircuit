@@ -52,6 +52,10 @@ export default function ProjectCard({
 }) {
   const titleId = useId()
   const { score_breakdown: score, total_cost_cad: total } = project
+  const isCityDial = project.project_id === 'map_dial'
+  const cardboardDial = isCityDial && project.fabrication === 'cardboard'
+  const noNewMaterials = cardboardDial && total.high === 0
+  const costNoteId = `${titleId}-cost`
   const needGroups = NEED_GROUPS.map((group) => ({
     ...group,
     items: project.still_needed.filter((part) => part.how === group.how),
@@ -71,24 +75,35 @@ export default function ProjectCard({
             <span className="rc-visually-hidden">Rank {rank}: </span>
             {project.title}
           </h3>
-          <p className={styles.tagline}>{project.tagline}</p>
+          <p className={styles.tagline}>
+            {isCityDial
+              ? 'Reuses one intact wired mouse to control the map without soldering or device programming.'
+              : project.tagline}
+          </p>
         </div>
       </div>
 
       <dl className={styles.facts}>
         <div className={styles.fact}>
-          <dt>Total cost</dt>
-          <dd>{formatCad(total.low, total.high)}</dd>
+          <dt>{isCityDial ? 'Est. materials' : 'Total cost'}</dt>
+          <dd aria-describedby={noNewMaterials ? costNoteId : undefined}>
+            {noNewMaterials ? 'CA$0' : formatCad(total.low, total.high)}
+          </dd>
         </div>
         <div className={styles.fact}>
-          <dt>Build time</dt>
-          <dd>{formatBuildTime(project.build_time_minutes)}</dd>
+          <dt>{cardboardDial ? 'Cardboard build' : isCityDial ? 'Printed build' : 'Build time'}</dt>
+          <dd>{isCityDial ? `About ${formatBuildTime(project.build_time_minutes)}` : formatBuildTime(project.build_time_minutes)}</dd>
         </div>
         <div className={styles.fact}>
           <dt>Difficulty</dt>
           <dd>{DIFFICULTY_LABEL[project.difficulty]}</dd>
         </div>
       </dl>
+      {noNewMaterials && (
+        <p id={costNoteId} className={`${styles.small} ${styles.muted}`}>
+          Assumes a working mouse, spare cardboard, glue or tape, and a computer with a compatible USB connection.
+        </p>
+      )}
 
       <div className={styles.action}>
         <Button variant={primary ? 'primary' : 'secondary'} block onClick={() => onBuild(project)} disabled={selected && !project.has_guide}>

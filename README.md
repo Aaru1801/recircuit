@@ -4,6 +4,44 @@ Turn old electronics into something your city can use. Point a camera at an old 
 wheel, prove it still works, generate a 3D-printable (or cardboard) housing that turns it into a **dial**, and
 plug it into a laptop so anyone can turn the wheel to explore a map of **Oakville**.
 
+## Hack the Ridge 2026 · City Sustainability
+
+ReCircuit helps school eco-clubs and community makers keep working electronics in use. The example is one old
+USB mouse. Reuse its board, scroll wheel, and cable as a physical control for a shared Oakville map. The
+prototype shows how to make a new use for a device before routing anything left over to local collection.
+
+### Project Fair walkthrough
+
+The judging outline allows 3½ minutes to present and 1½ minutes for questions. Bring the app on a laptop
+with a wired mouse to the gym.
+
+1. **Find a device worth reusing.** Open **Scan** and choose **Try the sample scan** or upload a photo of
+   your mouse. Select the wheel. Explain that the sample is a render, and the photo identifies a candidate
+   part. The live test checks whether your mouse works.
+2. **Prove the input works.** Open **Test**, start the scroll test, and turn the real wheel until all five
+   targets register. Confirm that you used that wheel and save the test to inventory.
+3. **Build with what you have.** Choose the **City map dial** in **Build**. Switch on **No 3D printer** for
+   the cardboard option. The estimated build time is 45 minutes and the additional material cost can be
+   CA$0 with reused cardboard and tape on hand. The printed option estimates CA$0.60–1.50 in filament,
+   assuming access to a printer. Both reuse the intact USB assembly without soldering or new firmware.
+4. **Show the custom fit.** In **Workbench**, open **Make the cradle** and change a dimension you have
+   measured. Show the preview update, then export the 1:1 cardboard template. The camera can orbit with
+   one hand or zoom and pan with two. Pointer controls work with the camera off.
+5. **Hand over the dial.** In **City**, choose a potential use such as a shared local-history map at
+   Oakville Public Library. Open the demo and let a judge turn the wheel. Show the drop-off layer in
+   **City** for electronics that cannot be reused. The venue is a proposed use. The demo connects a
+   saved wheel test, a custom housing, and an Oakville map you can control.
+
+Install dependencies before the fair and run [the one-server setup](#one-server-mode-for-the-venue-laptop).
+The sample scan works without a Gemini key. If online map tiles are unavailable, the dial view still shows
+the selected site and responds to the wheel.
+
+Devpost asks for a GitHub repository containing all project code by **5:30 p.m. EST on December 5**.
+The event requires programming during the hackathon. Give the judges access to the repository you
+submit. [Submission format](https://hack-the-ridge-2026.devpost.com/#challenge-requirements)
+[Rules](https://hack-the-ridge-2026.devpost.com/rules)
+[Deadline](https://hack-the-ridge-2026.devpost.com/details/dates)
+
 ## The journey
 
 1. **Scan**: camera or photo upload. Gemini identifies the item and marks the visible parts. Tap a marker to see

@@ -208,7 +208,7 @@ export default function DialPage({
               options={MAP_OPTIONS}
               tone="bench"
               label="Oakville dial map"
-              offlineHint="You can still select a site and try the dial controls."
+              offlineHint="Use the mouse wheel or zoom buttons to try the dial. Choose Next site to see another example."
             />
           </div>
 
@@ -229,7 +229,7 @@ export default function DialPage({
             <DialGauge progress={progress} />
             <div className={styles.hudCopy}>
               <h2>Turn to explore</h2>
-              <p>Scroll over the map or use the controls.</p>
+              <p>Turn the mouse wheel over the map or use + and −.</p>
             </div>
             <div className={styles.zoomControls}>
               <button type="button" aria-label="Zoom out" disabled={notch === 0} onClick={() => bump(-1)}>−</button>
@@ -273,7 +273,9 @@ function BuildDetails() {
     refreshInventory().catch(() => { /* The saved journey still works when the API is offline. */ })
   }, [refreshInventory])
 
-  const assembly = inventory.find((item) => item.component_type === 'wired_mouse_assembly')
+  const assembly = inventory.find((item) =>
+    item.component_type === 'wired_mouse_assembly' && (!scan || item.source_scan_id === scan.scan_id),
+  )
   const wheel = scan?.visible_components.find((component) => component.component_type === 'scroll_wheel' && component.box)
   const provenance = (key: Parameters<typeof measured.includes>[0]) => (measured.includes(key) ? 'measured' : 'approximate')
 
@@ -281,7 +283,7 @@ function BuildDetails() {
     <>
       <div className={styles.railHead}>
         <h2>From mouse to map dial</h2>
-        <p>See the scan, scroll test and housing behind your build.</p>
+        <p>A snap-on housing turns an old wired mouse into a control for an Oakville map.</p>
       </div>
 
       <section className={styles.railSection}>
@@ -303,13 +305,18 @@ function BuildDetails() {
                 />
               )}
             </div>
-            <figcaption>{scan.item.label}{wheel ? ' · Scroll wheel marked' : ''}</figcaption>
+            <figcaption>
+              {scan.source === 'sample' ? 'Sample scan · ' : ''}
+              {scan.item.label}
+              {wheel ? ' · Scroll wheel marked' : ''}
+            </figcaption>
           </figure>
         ) : <Link to="/">Scan your mouse <span aria-hidden="true">→</span></Link>}
       </section>
 
       <section className={styles.railSection}>
         <h3>Reused assembly</h3>
+        <p className={styles.muted}>The design keeps the original circuit board, scroll wheel and USB cable together.</p>
         {assembly ? (
           <>
             <p><strong>{assembly.label}</strong></p>
@@ -322,7 +329,6 @@ function BuildDetails() {
         ) : scrollTest?.passed ? (
           <Badge tone="ok">Scroll test passed · {scrollTest.targetsHit}/{scrollTest.targetsTotal}</Badge>
         ) : <Link to="/test">Run the scroll test <span aria-hidden="true">→</span></Link>}
-        <p className={styles.muted}>The dial reuses the mouse’s circuit board, wheel and cable.</p>
       </section>
 
       <section className={styles.railSection}>

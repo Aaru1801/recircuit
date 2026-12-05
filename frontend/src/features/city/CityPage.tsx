@@ -27,9 +27,11 @@ export default function CityPage() {
     <main className="rc-page">
       <header className={styles.header}>
         <div>
-          <p className={styles.kicker}>Local reuse</p>
+          <p className={styles.kicker}>City Sustainability</p>
           <h1>Explore Oakville</h1>
-          <p className={styles.lede}>Find places to try your build, get help making it, or drop off leftover parts.</p>
+          <p className={styles.lede}>
+            See where a dial made from an old mouse could serve visitors, where to build it, and where to drop off leftover electronics.
+          </p>
         </div>
         <Link to="/demo" className="rc-btn rc-btn--secondary">
           <span aria-hidden="true">↗</span> Open dial demo

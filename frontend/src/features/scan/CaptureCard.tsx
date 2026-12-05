@@ -261,7 +261,7 @@ export default function CaptureCard({
             <div className={styles.heroCopy}>
               <p className={styles.location}><InterfaceIcon name="pin" size={16} /> Oakville, Ontario</p>
               <h1 id="capture-title">Old electronics.<br /><em>New purpose.</em></h1>
-              <p className={styles.heroLede}>Scan a device, find the parts worth keeping, and build something your town can use.</p>
+              <p className={styles.heroLede}>Keep working electronics in use. Scan an old device, test what still works, and build something Oakville can use.</p>
               {captureActions}
               <p className={styles.captureTip}>Use a clear, well-lit photo of the whole device.</p>
             </div>

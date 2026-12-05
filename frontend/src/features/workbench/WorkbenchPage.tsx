@@ -5,6 +5,7 @@ import type { CradleDefaults, CradleDerived, CradleNumericKey, CradleParams, Fie
 import { InterfaceIcon } from '../../components/InterfaceIcon'
 import { Badge, Button, Callout, Card, NumberField, PageHeader, Spinner, Tabs, Toggle } from '../../components/ui'
 import { useSession } from '../../state/store'
+import { formatCad } from '../build/format'
 import { MeasureDiagram } from './MeasureDiagram'
 import { WorkbenchCanvas } from './WorkbenchCanvas'
 import {
@@ -175,7 +176,7 @@ function MeasurePanel({ defaults, params, dims, field, measured, onField, onNumb
 const FILES: Array<{ id: File; name: string; format: string; detail: string }> = [
   { id: 'fit_sample', name: 'Fit sample', format: 'STL', detail: 'Print the front slice to check the wheel and cable clearances.' },
   { id: 'full', name: 'Full cradle', format: 'STL', detail: 'Print the complete cradle deck-down, with no supports.' },
-  { id: 'cardboard', name: 'Cardboard template', format: 'SVG', detail: 'Print at 100% scale, then cut and fold along the marked lines.' },
+  { id: 'cardboard', name: 'Cardboard template', format: 'SVG', detail: 'Print the template at 100% scale, then cut and fold a spare cereal box along the marked lines.' },
 ]
 
 function ExportPanel({
@@ -226,7 +227,15 @@ function ExportPanel({
             </div>
             <p>{item.detail}</p>
             {derived && item.id === 'fit_sample' && <p className={styles.estimate}>About {formatMinutes(fitSampleMinutes(derived))} to print</p>}
-            {derived && item.id === 'full' && <p className={styles.estimate}>About {formatMinutes(derived.est_print_minutes)} · {derived.filament_grams} g of filament</p>}
+            {derived && item.id === 'full' && (
+              <p className={styles.estimate}>
+                About {formatMinutes(derived.est_print_minutes)} to print · {derived.filament_grams} g of filament
+                {' '}({formatCad(derived.filament_cost_cad, derived.filament_cost_cad)} estimated)
+              </p>
+            )}
+            {item.id === 'cardboard' && (
+              <p className={styles.estimate}>CA$0 in added housing materials if you have a box and glue or tape on hand.</p>
+            )}
             <Button size="sm" variant={item.id === 'fit_sample' ? 'primary' : 'secondary'} disabled={!derived || file !== null} onClick={() => void download(item.id)}>
               {file === item.id ? 'Preparing…' : `Download ${item.format}`}
               <span className="rc-visually-hidden"> for {item.name}</span>
@@ -409,7 +418,7 @@ export default function WorkbenchPage() {
       <PageHeader
         eyebrow="Workbench"
         title="Build a city-map dial."
-        lede="Fit a snap-on housing around a wired mouse and use its scroll wheel to explore Oakville."
+        lede="Turn one intact wired mouse into a dial for the Oakville map. The cradle fits over the shell without soldering or device programming."
       />
       {defaults && params ? (
         <Workbench defaults={defaults} params={params} />
