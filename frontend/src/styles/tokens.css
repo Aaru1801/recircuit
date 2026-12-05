@@ -1,0 +1,92 @@
+/* Shared colour, type, spacing, and layout for the ReCircuit workshop. */
+:root {
+  /* surfaces */
+  --rc-paper: #f4f6f3;
+  --rc-paper-raised: #ffffff;
+  --rc-paper-sunk: #e9eee9;
+  --rc-bench: #172a23;
+  --rc-bench-2: #20372d;
+  --rc-bench-line: #395146;
+  --rc-bench-text: #f2f8f3;
+  --rc-bench-text-2: #adbbb2;
+
+  /* ink */
+  --rc-ink: #18251f;
+  --rc-ink-2: #475850;
+  --rc-ink-3: #5a6a61;
+  --rc-line: #dce3dd;
+  --rc-line-strong: #a5b4a9;
+
+  /* brand + meaning */
+  --rc-pcb: #1b5e46;
+  --rc-pcb-strong: #144935;
+  --rc-pcb-tint: #e3efe8;
+  --rc-signal: #b44424;
+  --rc-signal-strong: #9e361b;
+  --rc-signal-tint: #fae9e0;
+  --rc-copper: #865026;
+  --rc-copper-tint: #f5e3d2;
+  --rc-blue: #2b59c3;
+  --rc-blue-tint: #dee6f8;
+  --rc-ok: #1b7f3b;
+  --rc-ok-tint: #dcf1e2;
+  --rc-warn: #8a5d00;
+  --rc-warn-tint: #fbefc9;
+  --rc-bad: #b3261e;
+  --rc-bad-tint: #fbe0dd;
+
+  /* semantic aliases */
+  --rc-measured: var(--rc-pcb);
+  --rc-approx: var(--rc-copper);
+  --rc-layer-use: var(--rc-pcb);
+  --rc-layer-build: var(--rc-blue);
+  --rc-layer-leftovers: var(--rc-copper);
+  --rc-focus: var(--rc-signal);
+
+  /* type */
+  --rc-font-display: 'Bricolage Grotesque Variable', 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --rc-font-body: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --rc-font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --rc-text-xs: 0.75rem;
+  --rc-text-s: 0.875rem;
+  --rc-text-m: 1rem;
+  --rc-text-l: 1.25rem;
+  --rc-text-xl: 1.75rem;
+  --rc-text-2xl: 2.75rem;
+  --rc-text-3xl: 3.5rem;
+
+  /* space (4px grid) */
+  --rc-space-1: 4px;
+  --rc-space-2: 8px;
+  --rc-space-3: 12px;
+  --rc-space-4: 16px;
+  --rc-space-5: 24px;
+  --rc-space-6: 32px;
+  --rc-space-7: 40px;
+  --rc-space-8: 56px;
+
+  /* shape + depth */
+  --rc-radius-s: 8px;
+  --rc-radius-m: 10px;
+  --rc-radius-l: 20px;
+  --rc-radius-pill: 999px;
+  --rc-shadow-1: 0 1px 2px rgb(19 41 31 / 0.04);
+  --rc-shadow-2: 0 3px 8px rgb(19 41 31 / 0.05), 0 18px 48px rgb(19 41 31 / 0.09);
+
+  /* motion */
+  --rc-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --rc-fast: 120ms;
+  --rc-med: 220ms;
+
+  /* layout */
+  --rc-header-h: 72px;
+  --rc-page-max: 1272px;
+  --rc-gutter: clamp(16px, 3vw, 36px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --rc-fast: 0ms;
+    --rc-med: 0ms;
+  }
+}

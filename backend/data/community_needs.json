@@ -1,0 +1,47 @@
+[
+  {
+    "id": "map_display_control",
+    "title": "We want a physical control for a public map display",
+    "description": "A library or museum wants visitors to explore a local map on a shared screen with a sturdy dial or knob they can turn, instead of a touchscreen or a loose mouse.",
+    "requester": "Sample request for this demo, not from a real organization",
+    "is_sample": true,
+    "project_ids": ["map_dial", "encoder_knob_v2"],
+    "venue_categories": ["library", "museum", "community_centre"]
+  },
+  {
+    "id": "visitor_feedback",
+    "title": "We need a quick way for visitors to give feedback",
+    "description": "A community centre wants a simple station by the exit where visitors press yes or no to answer one question, so staff can see what people think without paper forms.",
+    "requester": "Sample request for this demo, not from a real organization",
+    "is_sample": true,
+    "project_ids": ["poll_station"],
+    "venue_categories": ["community_centre", "library", "museum", "school"]
+  },
+  {
+    "id": "music_page_turner",
+    "title": "Hands-free page turning for a music program",
+    "description": "A youth music program wants players to turn the pages of their sheet music with a foot pedal, so they can keep both hands on their instruments.",
+    "requester": "Sample request for this demo, not from a real organization",
+    "is_sample": true,
+    "project_ids": ["pedal_page_turner"],
+    "venue_categories": ["school", "community_centre"]
+  },
+  {
+    "id": "exhibit_audio",
+    "title": "Push-to-listen audio at an exhibit",
+    "description": "A small museum wants visitors to press a button and hear a short recorded story about an object, including visitors who find small print hard to read.",
+    "requester": "Sample request for this demo, not from a real organization",
+    "is_sample": true,
+    "project_ids": ["audio_guide"],
+    "venue_categories": ["museum", "library"]
+  },
+  {
+    "id": "school_garden_birds",
+    "title": "Watching birds in a school garden",
+    "description": "A school eco-club wants to record which birds visit the garden feeder, so students can count species without scaring the birds away.",
+    "requester": "Sample request for this demo, not from a real organization",
+    "is_sample": true,
+    "project_ids": ["garden_cam"],
+    "venue_categories": ["school", "community_centre"]
+  }
+]

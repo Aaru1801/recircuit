@@ -1,0 +1,475 @@
+[
+  {
+    "id": "wired_mouse",
+    "label": "Wired USB mouse",
+    "aliases": ["mouse", "optical mouse", "computer mouse", "usb mouse", "corded mouse"],
+    "usb_powered": true,
+    "assembly_id": "wired_mouse_assembly",
+    "visible_components": ["scroll_wheel", "mouse_button", "usb_cable", "usb_plug", "shell"],
+    "likely_inside": [
+      {
+        "component_type": "scroll_encoder",
+        "why_likely": "Every scroll wheel turns a small encoder that counts its notches.",
+        "how_to_confirm": "Passing the scroll test proves it works. Opening the shell shows its markings.",
+        "confidence": "high"
+      },
+      {
+        "component_type": "controller_board",
+        "why_likely": "A USB mouse needs a controller chip to talk to the computer.",
+        "how_to_confirm": "If the computer reacts to the wheel or buttons, the board is working.",
+        "confidence": "high"
+      },
+      {
+        "component_type": "microswitch",
+        "why_likely": "The click you feel under each button comes from a microswitch.",
+        "how_to_confirm": "Run the click test on the left, right and wheel buttons.",
+        "confidence": "high"
+      },
+      {
+        "component_type": "optical_sensor",
+        "why_likely": "Wired mice made since the early 2000s track with an optical sensor on the underside.",
+        "how_to_confirm": "Flip the mouse over: there is a small lens window, and it glows while plugged in on most models.",
+        "confidence": "high"
+      },
+      {
+        "component_type": "led",
+        "why_likely": "Optical sensors need a light source to see the desk.",
+        "how_to_confirm": "Look under the mouse while it is plugged in. Infrared LEDs show no visible light.",
+        "confidence": "medium"
+      }
+    ],
+    "hazards": [],
+    "pathway": "build",
+    "pathway_note": "Intact and powered by USB (5 V from the computer), so it can be reused without opening it.",
+    "tests": ["scroll_test", "button_test"],
+    "follow_ups": [
+      {
+        "kind": "test",
+        "prompt": "Plug the mouse into this computer and roll the wheel through the five targets.",
+        "reason": "A photo cannot show whether the wheel, its encoder and the USB board still work.",
+        "test_id": "scroll_test"
+      },
+      {
+        "kind": "photo",
+        "prompt": "Optional: take a close-up of the label on the underside.",
+        "reason": "The brand and model let us look up exact dimensions instead of typical ones.",
+        "test_id": null
+      }
+    ],
+    "provides": [
+      "wired_mouse_assembly",
+      "scroll_wheel",
+      "scroll_encoder",
+      "mouse_button",
+      "microswitch",
+      "controller_board",
+      "usb_cable",
+      "optical_sensor"
+    ]
+  },
+  {
+    "id": "wireless_mouse",
+    "label": "Wireless mouse",
+    "aliases": ["cordless mouse", "bluetooth mouse", "wireless optical mouse", "rf mouse"],
+    "usb_powered": false,
+    "assembly_id": null,
+    "visible_components": ["scroll_wheel", "mouse_button", "shell"],
+    "likely_inside": [
+      {
+        "component_type": "aa_battery",
+        "why_likely": "Most wireless mice run on one or two AA or AAA batteries.",
+        "how_to_confirm": "Open the battery cover on the underside.",
+        "confidence": "high"
+      },
+      {
+        "component_type": "controller_board",
+        "why_likely": "A small board sends the wheel and button signals by radio to a USB receiver or over Bluetooth.",
+        "how_to_confirm": "With fresh batteries and its receiver plugged in, the pointer moves if the board works.",
+        "confidence": "high"
+      },
+      {
+        "component_type": "scroll_encoder",
+        "why_likely": "Every scroll wheel turns a small encoder that counts its notches.",
+        "how_to_confirm": "Scrolling a page with the mouse connected shows it works.",
+        "confidence": "high"
+      },
+      {
+        "component_type": "microswitch",
+        "why_likely": "The click you feel under each button comes from a microswitch.",
+        "how_to_confirm": "Each button should click crisply.",
+        "confidence": "high"
+      },
+      {
+        "component_type": "optical_sensor",
+        "why_likely": "Modern mice track the desk with an optical sensor on the underside.",
+        "how_to_confirm": "Flip it over and look for a small lens window.",
+        "confidence": "high"
+      }
+    ],
+    "hazards": [
+      {
+        "kind": "battery_disposal",
+        "note": "Take the batteries out before you drop it off. Tape the ends of used batteries and take them to a battery drop-off, not the garbage."
+      }
+    ],
+    "pathway": "collect",
+    "pathway_note": "It runs on batteries, so it is outside the first build pathway, which uses intact USB-powered electronics. Take the batteries out for a battery drop-off, then take the mouse to an e-waste drop-off.",
+    "tests": [],
+    "follow_ups": [
+      {
+        "kind": "photo",
+        "prompt": "Take a photo of the underside with the battery cover open.",
+        "reason": "Shows which batteries to take out and where they can go.",
+        "test_id": null
+      }
+    ],
+    "provides": ["scroll_wheel", "scroll_encoder", "mouse_button", "microswitch", "optical_sensor"]
+  },
+  {
+    "id": "usb_keyboard",
+    "label": "Wired USB keyboard",
+    "aliases": ["keyboard", "computer keyboard", "usb keyboard", "wired keyboard"],
+    "usb_powered": true,
+    "assembly_id": "usb_keyboard_assembly",
+    "visible_components": ["keycap", "usb_cable", "usb_plug", "shell"],
+    "likely_inside": [
+      {
+        "component_type": "key_switch_matrix",
+        "why_likely": "Every keyboard has a grid of switches or rubber domes under the keys.",
+        "how_to_confirm": "Type every letter in a text box. Each key that types works.",
+        "confidence": "high"
+      },
+      {
+        "component_type": "controller_board",
+        "why_likely": "A small board scans the keys and sends each press over USB.",
+        "how_to_confirm": "If your typing shows up on screen, the board works.",
+        "confidence": "high"
+      },
+      {
+        "component_type": "usb_hub_chip",
+        "why_likely": "Keyboards with their own USB sockets have a hub chip inside.",
+        "how_to_confirm": "Look for USB sockets on the sides or back of the keyboard.",
+        "confidence": "low"
+      }
+    ],
+    "hazards": [],
+    "pathway": "build",
+    "pathway_note": "Intact and powered by USB, so you can reuse it without opening it. A few of its keys can work a feedback station or start an audio guide.",
+    "tests": [],
+    "follow_ups": [
+      {
+        "kind": "test",
+        "prompt": "Plug the keyboard in and type a few letters in any text box.",
+        "reason": "A photo cannot show whether the board and the keys still work.",
+        "test_id": null
+      }
+    ],
+    "provides": ["usb_keyboard_assembly", "key_switch_matrix", "keycap", "controller_board", "usb_cable"]
+  },
+  {
+    "id": "usb_webcam",
+    "label": "USB webcam",
+    "aliases": ["webcam", "web camera", "usb camera", "computer camera"],
+    "usb_powered": true,
+    "assembly_id": "usb_webcam_assembly",
+    "visible_components": ["camera_module", "microphone", "usb_cable", "usb_plug", "shell"],
+    "likely_inside": [
+      {
+        "component_type": "controller_board",
+        "why_likely": "A small board turns the camera picture into a standard USB video stream.",
+        "how_to_confirm": "If a camera app shows a moving picture, the board works.",
+        "confidence": "high"
+      }
+    ],
+    "hazards": [],
+    "pathway": "build",
+    "pathway_note": "Intact and powered by USB. Any computer can use it as a camera without opening it, so keep it whole.",
+    "tests": [],
+    "follow_ups": [
+      {
+        "kind": "test",
+        "prompt": "Plug it in and open a camera or video-call app.",
+        "reason": "Shows whether the camera and its board still work.",
+        "test_id": null
+      },
+      {
+        "kind": "photo",
+        "prompt": "Optional: take a close-up of the label on the cable or the back.",
+        "reason": "The model tells you its resolution and whether it has a microphone.",
+        "test_id": null
+      }
+    ],
+    "provides": ["usb_webcam_assembly", "camera_module", "microphone", "controller_board", "usb_cable"]
+  },
+  {
+    "id": "usb_speakers",
+    "label": "USB-powered computer speakers",
+    "aliases": ["speakers", "computer speakers", "usb speakers", "desktop speakers"],
+    "usb_powered": true,
+    "assembly_id": "usb_speaker_assembly",
+    "visible_components": ["speaker_driver", "usb_cable", "usb_plug", "shell"],
+    "likely_inside": [
+      {
+        "component_type": "amplifier_board",
+        "why_likely": "Small speakers need an amplifier to play loudly. In USB speakers it runs on power from the computer.",
+        "how_to_confirm": "If they play sound when plugged in, the amplifier works.",
+        "confidence": "high"
+      }
+    ],
+    "hazards": [],
+    "pathway": "build",
+    "pathway_note": "Powered by USB, so the amplifier runs on 5 V from the computer and you can reuse them as they are. Speakers that plug into a wall socket belong in the collect pathway instead.",
+    "tests": [],
+    "follow_ups": [
+      {
+        "kind": "test",
+        "prompt": "Plug in the USB cable and the audio cable, then play a sound at low volume.",
+        "reason": "Shows whether the amplifier and both speakers still work.",
+        "test_id": null
+      }
+    ],
+    "provides": ["usb_speaker_assembly", "speaker_driver", "amplifier_board", "usb_cable"]
+  },
+  {
+    "id": "wired_headphones",
+    "label": "Wired headphones",
+    "aliases": ["headphones", "earphones", "earbuds", "headset", "wired earbuds"],
+    "usb_powered": false,
+    "assembly_id": null,
+    "visible_components": ["speaker_driver", "shell"],
+    "likely_inside": [
+      {
+        "component_type": "microphone",
+        "why_likely": "Headsets and many earbuds have a small microphone on the cable or on a boom arm.",
+        "how_to_confirm": "Look for a small pod with holes on the cable, or a boom arm.",
+        "confidence": "low"
+      }
+    ],
+    "hazards": [],
+    "pathway": "build",
+    "pathway_note": "Passive: they have no battery and need no power of their own, so they are safe to reuse as they are.",
+    "tests": [],
+    "follow_ups": [
+      {
+        "kind": "test",
+        "prompt": "Plug them into a computer or phone and play a sound. Check both ears.",
+        "reason": "A broken wire often silences one side.",
+        "test_id": null
+      }
+    ],
+    "provides": ["speaker_driver"]
+  },
+  {
+    "id": "usb_charger",
+    "label": "USB wall charger",
+    "aliases": ["phone charger", "charger", "power adapter", "wall adapter", "usb power adapter"],
+    "usb_powered": false,
+    "assembly_id": null,
+    "visible_components": ["shell"],
+    "likely_inside": [
+      {
+        "component_type": "power_supply",
+        "why_likely": "A wall charger is a small mains power supply that turns wall power into 5 V for USB.",
+        "how_to_confirm": "Read the printed label: it lists an input of about 100 to 240 V. Do not open it.",
+        "confidence": "high"
+      }
+    ],
+    "hazards": [
+      {
+        "kind": "mains_voltage",
+        "note": "It plugs into the wall, and the parts inside carry mains voltage. Some can hold a charge after you unplug it. Do not open it."
+      }
+    ],
+    "pathway": "collect",
+    "pathway_note": "It has a mains power supply inside, so keep it closed. If it still works, offer it to a reuse program or a repair café. If not, take it to an e-waste drop-off.",
+    "tests": [],
+    "follow_ups": [
+      {
+        "kind": "photo",
+        "prompt": "Take a close-up of the printed label with the input and output ratings.",
+        "reason": "Confirms it is a mains charger and helps a drop-off sort it.",
+        "test_id": null
+      }
+    ],
+    "provides": []
+  },
+  {
+    "id": "laptop",
+    "label": "Laptop",
+    "aliases": ["notebook", "notebook computer", "laptop computer", "chromebook", "macbook"],
+    "usb_powered": false,
+    "assembly_id": null,
+    "visible_components": ["display_panel", "keycap", "camera_module", "shell"],
+    "likely_inside": [
+      {
+        "component_type": "li_ion_battery",
+        "why_likely": "Laptops run on a built-in lithium-ion battery pack.",
+        "how_to_confirm": "Do not open it. The label on the underside lists the battery.",
+        "confidence": "high"
+      },
+      {
+        "component_type": "key_switch_matrix",
+        "why_likely": "The keyboard has a grid of switches under the keys.",
+        "how_to_confirm": "Type in a text box while it is on.",
+        "confidence": "high"
+      },
+      {
+        "component_type": "speaker_driver",
+        "why_likely": "Almost every laptop has two small speakers.",
+        "how_to_confirm": "Play a sound while it is on.",
+        "confidence": "high"
+      },
+      {
+        "component_type": "microphone",
+        "why_likely": "A built-in microphone usually sits beside the webcam or under the keyboard.",
+        "how_to_confirm": "Record a few seconds while it is on.",
+        "confidence": "high"
+      }
+    ],
+    "hazards": [
+      {
+        "kind": "lithium_battery",
+        "note": "It has a lithium-ion battery that can catch fire if it is punctured, bent or crushed. Do not open it or pry the battery out."
+      },
+      {
+        "kind": "personal_data",
+        "note": "Your files and accounts may still be on it. Back up what you need, sign out and reset it before you hand it on."
+      }
+    ],
+    "pathway": "collect",
+    "pathway_note": "It has a lithium-ion battery and probably your personal data. Wipe it, then take it whole to a reuse program if it still works, or to an e-waste drop-off. Do not take it apart.",
+    "tests": [],
+    "follow_ups": [
+      {
+        "kind": "photo",
+        "prompt": "Take a close-up of the label on the underside.",
+        "reason": "The model number shows whether a reuse program can take it.",
+        "test_id": null
+      }
+    ],
+    "provides": []
+  },
+  {
+    "id": "smartphone",
+    "label": "Smartphone",
+    "aliases": ["phone", "cell phone", "cellphone", "mobile phone", "iphone", "android phone"],
+    "usb_powered": false,
+    "assembly_id": null,
+    "visible_components": ["display_panel", "camera_module", "shell"],
+    "likely_inside": [
+      {
+        "component_type": "li_ion_battery",
+        "why_likely": "Smartphones run on a built-in lithium-ion battery.",
+        "how_to_confirm": "Do not open it. If the screen or back cover is lifting, the battery may be swollen.",
+        "confidence": "high"
+      },
+      {
+        "component_type": "microphone",
+        "why_likely": "Every phone has at least one microphone for calls.",
+        "how_to_confirm": "Record a voice memo while it is on.",
+        "confidence": "high"
+      },
+      {
+        "component_type": "speaker_driver",
+        "why_likely": "Phones have a loudspeaker and an earpiece speaker.",
+        "how_to_confirm": "Play a sound while it is on.",
+        "confidence": "high"
+      }
+    ],
+    "hazards": [
+      {
+        "kind": "lithium_battery",
+        "note": "It has a lithium-ion battery that can catch fire if it is punctured or bent. If it looks swollen, stop charging it and take it to a battery drop-off soon."
+      },
+      {
+        "kind": "personal_data",
+        "note": "Back up your photos, sign out of your accounts and factory-reset it before you hand it on."
+      }
+    ],
+    "pathway": "collect",
+    "pathway_note": "It has a lithium-ion battery and your personal data. Reset it, then take it whole to a phone take-back program or an e-waste drop-off. Do not take it apart.",
+    "tests": [],
+    "follow_ups": [
+      {
+        "kind": "photo",
+        "prompt": "Take a photo of the back, showing any model number.",
+        "reason": "The model shows whether a take-back or reuse program can accept it.",
+        "test_id": null
+      }
+    ],
+    "provides": []
+  },
+  {
+    "id": "crt_monitor",
+    "label": "CRT monitor or TV",
+    "aliases": ["crt", "tube monitor", "tube tv", "old monitor", "old tv", "crt television"],
+    "usb_powered": false,
+    "assembly_id": null,
+    "visible_components": ["crt_tube", "shell"],
+    "likely_inside": [
+      {
+        "component_type": "power_supply",
+        "why_likely": "CRTs have a mains power supply and a high-voltage circuit inside the case.",
+        "how_to_confirm": "Do not open it. Its power cord plugs straight into the wall.",
+        "confidence": "high"
+      }
+    ],
+    "hazards": [
+      {
+        "kind": "crt",
+        "note": "The picture tube can hold a dangerous high-voltage charge long after it is unplugged, and its glass contains lead. Never open the case."
+      },
+      {
+        "kind": "mains_voltage",
+        "note": "It plugs into the wall, and the parts inside carry mains voltage."
+      }
+    ],
+    "pathway": "collect",
+    "pathway_note": "Keep it whole and take it to an e-waste depot that accepts CRTs. It is heavy, so get help carrying it.",
+    "tests": [],
+    "follow_ups": [
+      {
+        "kind": "photo",
+        "prompt": "Take a photo of the label on the back.",
+        "reason": "Helps the depot confirm it is a CRT before you bring it in.",
+        "test_id": null
+      }
+    ],
+    "provides": []
+  },
+  {
+    "id": "game_controller",
+    "label": "Wired USB game controller",
+    "aliases": ["gamepad", "controller", "game pad", "usb controller", "joypad"],
+    "usb_powered": true,
+    "assembly_id": null,
+    "visible_components": ["usb_cable", "usb_plug", "shell"],
+    "likely_inside": [
+      {
+        "component_type": "controller_board",
+        "why_likely": "A board reads the buttons and sticks and sends them over USB as a standard game controller.",
+        "how_to_confirm": "Open the computer's game controller settings and press each button.",
+        "confidence": "high"
+      },
+      {
+        "component_type": "microswitch",
+        "why_likely": "Shoulder buttons often use small click switches.",
+        "how_to_confirm": "Press the shoulder buttons. A sharp click usually means a microswitch.",
+        "confidence": "medium"
+      }
+    ],
+    "hazards": [],
+    "pathway": "build",
+    "pathway_note": "Wired and powered by USB, so you can reuse it as it is. Web pages can read its buttons directly, with no rewiring.",
+    "tests": [],
+    "follow_ups": [
+      {
+        "kind": "test",
+        "prompt": "Plug it in and press each button while the computer's game controller settings are open.",
+        "reason": "Shows which buttons and sticks still register.",
+        "test_id": null
+      }
+    ],
+    "provides": ["controller_board", "microswitch", "usb_cable"]
+  }
+]

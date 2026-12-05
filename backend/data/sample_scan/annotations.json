@@ -1,0 +1,82 @@
+{
+  "image": "mouse.jpg",
+  "width": 1360,
+  "height": 1020,
+  "item": {
+    "category": "wired_mouse",
+    "label": "Wired USB optical mouse",
+    "specific_model": null,
+    "confidence": "high",
+    "evidence": "Two buttons with a scroll wheel between them and a cable ending in a USB-A plug.",
+    "usb_powered_intact": true
+  },
+  "visible_components": [
+    {
+      "component_type": "scroll_wheel",
+      "label": "Scroll wheel",
+      "box": {
+        "x": 0.5515,
+        "y": 0.258,
+        "w": 0.0634,
+        "h": 0.0727
+      },
+      "confidence": "high"
+    },
+    {
+      "component_type": "mouse_button",
+      "label": "Left button",
+      "box": {
+        "x": 0.5153,
+        "y": 0.2101,
+        "w": 0.2034,
+        "h": 0.2134
+      },
+      "confidence": "high"
+    },
+    {
+      "component_type": "mouse_button",
+      "label": "Right button",
+      "box": {
+        "x": 0.489,
+        "y": 0.1882,
+        "w": 0.1762,
+        "h": 0.2022
+      },
+      "confidence": "high"
+    },
+    {
+      "component_type": "usb_cable",
+      "label": "USB cable",
+      "box": {
+        "x": 0.1706,
+        "y": 0.3976,
+        "w": 0.3554,
+        "h": 0.4105
+      },
+      "confidence": "high"
+    },
+    {
+      "component_type": "usb_plug",
+      "label": "USB-A plug",
+      "box": {
+        "x": 0.216,
+        "y": 0.7887,
+        "w": 0.1162,
+        "h": 0.2113
+      },
+      "confidence": "high"
+    },
+    {
+      "component_type": "shell",
+      "label": "Plastic shell",
+      "box": {
+        "x": 0.4859,
+        "y": 0.1518,
+        "w": 0.3153,
+        "h": 0.3238
+      },
+      "confidence": "high"
+    }
+  ],
+  "notes": "Rendered sample image (not a photo) for demos without a camera or AI service."
+}

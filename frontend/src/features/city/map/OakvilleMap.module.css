@@ -1,0 +1,158 @@
+.root {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--rc-line) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(color-mix(in srgb, var(--rc-line) 45%, transparent) 1px, transparent 1px),
+    var(--rc-paper-sunk);
+  background-size: 40px 40px;
+}
+
+.canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* Dark bench look for the demo: positron inverted, hues turned back. Markers are DOM, so unaffected. */
+.bench {
+  background-color: var(--rc-bench-2);
+  background-image: linear-gradient(90deg, rgb(255 255 255 / 5%) 1px, transparent 1px),
+    linear-gradient(rgb(255 255 255 / 5%) 1px, transparent 1px);
+}
+.bench :global(.maplibregl-canvas) {
+  filter: invert(1) hue-rotate(155deg) brightness(.95) contrast(.89);
+}
+
+.root :global(.maplibregl-ctrl-top-right) {
+  margin: 6px;
+}
+
+.root :global(.maplibregl-ctrl-group) {
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--rc-line), var(--rc-shadow-1);
+}
+
+.root :global(.maplibregl-ctrl-group button) {
+  width: 36px;
+  height: 36px;
+}
+
+.loading {
+  position: absolute;
+  top: var(--rc-space-3);
+  left: var(--rc-space-3);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: var(--rc-space-2);
+  padding: var(--rc-space-1) var(--rc-space-3);
+  border-radius: var(--rc-radius-pill);
+  background: var(--rc-paper-raised);
+  color: var(--rc-ink-2);
+  font-size: var(--rc-text-s);
+  box-shadow: var(--rc-shadow-1);
+}
+
+.notice {
+  position: absolute;
+  top: var(--rc-space-3);
+  left: var(--rc-space-3);
+  right: var(--rc-space-3);
+  z-index: 4;
+  max-width: 420px;
+  color: var(--rc-ink);
+  box-shadow: var(--rc-shadow-2);
+  border-radius: var(--rc-radius-m);
+}
+.noticeActions {
+  margin-top: var(--rc-space-2);
+}
+
+/* ------------------------------------------------------------------ markers */
+/* maplibre positions the marker element with an inline transform, so size and scale the inner pin. */
+.marker {
+  --marker-color: var(--rc-layer-use);
+  --pin-rotate: 0deg;
+  --pin-scale: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.marker[data-layer='build'] {
+  --marker-color: var(--rc-layer-build);
+}
+.marker[data-layer='leftovers'] {
+  --marker-color: var(--rc-layer-leftovers);
+  --pin-rotate: 45deg;
+}
+.marker[data-hidden='true'] {
+  display: none;
+}
+.marker:hover {
+  --pin-scale: 1.25;
+}
+.marker[aria-pressed='true'] {
+  --pin-scale: 1.6;
+}
+/* Selected and highlighted markers sit above their neighbours. */
+.marker[data-emphasis='on'] {
+  z-index: 2;
+}
+.marker[aria-pressed='true'] {
+  z-index: 3;
+}
+.marker[data-emphasis='off'] {
+  opacity: 0.35;
+}
+.marker[data-emphasis='off']:hover {
+  opacity: 1;
+}
+
+/* Shape repeats the colour: circle = use, rounded square = build, diamond = leftovers. */
+.pin {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--rc-paper-raised);
+  border-radius: 50%;
+  background: var(--marker-color);
+  box-shadow: var(--rc-shadow-1);
+  transform: rotate(var(--pin-rotate)) scale(var(--pin-scale));
+  transition:
+    transform var(--rc-fast) var(--rc-ease),
+    box-shadow var(--rc-fast) var(--rc-ease);
+}
+.marker[data-layer='build'] .pin {
+  border-radius: 4px;
+}
+.marker[data-layer='leftovers'] .pin {
+  border-radius: 2px;
+}
+.marker[data-emphasis='on'] .pin {
+  box-shadow:
+    0 0 0 2px var(--rc-paper-raised),
+    0 0 0 4px var(--marker-color);
+}
+.marker[aria-pressed='true'] .pin {
+  box-shadow:
+    0 0 0 2px var(--rc-paper-raised),
+    0 0 0 4px var(--rc-signal),
+    var(--rc-shadow-2);
+}
+
+.bench .marker {
+  width: 40px;
+  height: 40px;
+}
+.bench .pin {
+  width: 20px;
+  height: 20px;
+}

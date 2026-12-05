@@ -1,0 +1,472 @@
+[
+  {
+    "id": "map_dial",
+    "title": "City map dial",
+    "tagline": "Your old mouse becomes a dial that zooms a city map.",
+    "what_it_does": "The mouse sits in a snap-on cradle with only its wheel showing. Turning the wheel zooms a shared map toward a chosen place, and pressing the wheel jumps to the next place.",
+    "who_uses_it": "Visitors to a library, museum or community centre exploring local history, trails or services on a shared screen, including people who find touchscreens or trackpads hard to use.",
+    "requires": [
+      {
+        "component_type": "wired_mouse_assembly",
+        "label": "Wired USB mouse (board, wheel and cable intact)",
+        "test_id": "scroll_test",
+        "satisfied_by": []
+      },
+      {
+        "component_type": "scroll_wheel",
+        "label": "Scroll wheel (the dial)",
+        "test_id": "scroll_test",
+        "satisfied_by": ["wired_mouse_assembly"]
+      },
+      {
+        "component_type": "usb_cable",
+        "label": "USB cable and plug",
+        "test_id": "scroll_test",
+        "satisfied_by": ["wired_mouse_assembly"]
+      }
+    ],
+    "needs": [
+      {
+        "name": "Snap-on cradle, 3D printed",
+        "how": "fabricate",
+        "cost_cad_low": 0.6,
+        "cost_cad_high": 1.5,
+        "note": "Generate it from your measurements, print the small fit sample first, then the full cradle. The cost is filament only.",
+        "mode": "print"
+      },
+      {
+        "name": "Cardboard cradle",
+        "how": "household",
+        "cost_cad_low": 0,
+        "cost_cad_high": 0,
+        "note": "Cut and fold it from a cereal box using the 1:1 template, then glue or tape it.",
+        "mode": "cardboard"
+      },
+      {
+        "name": "Computer with a web browser",
+        "how": "borrow",
+        "cost_cad_low": 0,
+        "cost_cad_high": 0,
+        "note": "Your laptop or the venue's computer runs the map. The dial plugs in like a normal mouse."
+      },
+      {
+        "name": "Rubber feet or double-sided tape",
+        "how": "household",
+        "cost_cad_low": 0,
+        "cost_cad_high": 0,
+        "note": "Stops the cradle sliding on the table.",
+        "optional": true
+      },
+      {
+        "name": "USB-C to USB-A adapter",
+        "how": "buy",
+        "cost_cad_low": 5,
+        "cost_cad_high": 10,
+        "note": "Only if the computer has no full-size USB port.",
+        "optional": true
+      }
+    ],
+    "fabrication": {"part_id": "cradle", "label": "cradle", "print": true, "cardboard": true},
+    "tools": ["Ruler or calipers"],
+    "tools_print": ["3D printer with PLA filament"],
+    "tools_cardboard": ["Printer for the template, or trace it by hand", "Scissors or a craft knife", "Glue stick or tape"],
+    "build_time_minutes": {"print": 150, "cardboard": 45},
+    "difficulty": "easy",
+    "requires_soldering": false,
+    "requires_programming": false,
+    "proof_test": "Turn the wheel five notches: the map zooms five steps toward the chosen site. Press the wheel: the map jumps to the next site.",
+    "preserves_assembly": "Keeps the mouse's original circuit board: it already sends scroll events over USB, so you don't need to buy or program a microcontroller.",
+    "use_venue_categories": ["library", "museum", "community_centre"],
+    "use_summary": "Visitors could turn the dial to zoom a shared map toward local history sites, trails or services.",
+    "upgrade_path": "Later, move the wheel's encoder onto a small microcontroller for a sturdier knob with your own controls (the encoder knob v2 project).",
+    "has_guide": true
+  },
+  {
+    "id": "poll_station",
+    "title": "Yes/no feedback station",
+    "tagline": "Two mouse buttons become a quick voting station.",
+    "what_it_does": "The mouse sits in a box with only its two buttons showing. Visitors press left for yes or right for no, and a small counting page in the browser tallies the answers.",
+    "who_uses_it": "Libraries, community centres and schools collecting quick feedback at an event or exhibit, without paper forms or an app.",
+    "requires": [
+      {
+        "component_type": "wired_mouse_assembly",
+        "label": "Wired USB mouse or keyboard, kept intact",
+        "test_id": "button_test",
+        "satisfied_by": ["usb_keyboard_assembly"]
+      },
+      {
+        "component_type": "mouse_button",
+        "label": "Two buttons for yes and no",
+        "test_id": "button_test",
+        "satisfied_by": ["wired_mouse_assembly", "usb_keyboard_assembly"]
+      }
+    ],
+    "needs": [
+      {
+        "name": "Computer with a web browser",
+        "how": "borrow",
+        "cost_cad_low": 0,
+        "cost_cad_high": 0,
+        "note": "Your laptop or the venue's computer shows the question and the totals."
+      },
+      {
+        "name": "Counting page",
+        "how": "fabricate",
+        "cost_cad_low": 0,
+        "cost_cad_high": 0,
+        "note": "A short web page that counts left and right clicks, about 20 lines of HTML. A makerspace volunteer can help you write it."
+      },
+      {
+        "name": "Small cardboard box",
+        "how": "household",
+        "cost_cad_low": 0,
+        "cost_cad_high": 0,
+        "note": "Holds the mouse so only the buttons show and the pointer can't wander."
+      },
+      {
+        "name": "Yes and no labels",
+        "how": "household",
+        "cost_cad_low": 0,
+        "cost_cad_high": 0,
+        "note": "Print or hand-write them big enough to read from a step away.",
+        "optional": true
+      }
+    ],
+    "fabrication": {"part_id": null, "label": null, "print": false, "cardboard": false},
+    "tools": ["Scissors or a craft knife", "Tape"],
+    "build_time_minutes": {"none": 45},
+    "difficulty": "easy",
+    "requires_soldering": false,
+    "requires_programming": true,
+    "proof_test": "Press the left button three times and the right button twice: the page shows 3 yes and 2 no.",
+    "preserves_assembly": "Keeps the whole mouse: the browser reads its left and right clicks, so there's nothing to wire.",
+    "use_venue_categories": ["library", "community_centre", "school", "museum"],
+    "use_summary": "Visitors could answer a quick question with a yes or no press on their way out.",
+    "upgrade_path": "Wire two big arcade buttons to the mouse's switches (the big-button switch project) for a sturdier station.",
+    "has_guide": false
+  },
+  {
+    "id": "big_button_switch",
+    "title": "Big-button accessibility switch",
+    "tagline": "A palm-sized button that clicks like the mouse's left button.",
+    "what_it_does": "A large arcade button is wired alongside the mouse's left-button switch, so one easy press sends a normal left click. It works with switch-access software, games and slideshows.",
+    "who_uses_it": "People with limited hand movement who find small buttons hard to press, at home, in a classroom or at a library computer.",
+    "requires": [
+      {
+        "component_type": "wired_mouse_assembly",
+        "label": "Wired USB mouse (board and cable intact)",
+        "test_id": "button_test",
+        "satisfied_by": []
+      },
+      {
+        "component_type": "mouse_button",
+        "label": "Left-button switch to wire into",
+        "test_id": "button_test",
+        "satisfied_by": ["wired_mouse_assembly", "microswitch"]
+      }
+    ],
+    "needs": [
+      {
+        "name": "60 mm arcade button",
+        "how": "buy",
+        "cost_cad_low": 4,
+        "cost_cad_high": 8,
+        "note": "Any momentary push button works. Arcade buttons are big, cheap and easy to press."
+      },
+      {
+        "name": "Two thin wires, about 30 cm each",
+        "how": "household",
+        "cost_cad_low": 0,
+        "cost_cad_high": 0,
+        "note": "Strip them from a dead USB or phone cable."
+      },
+      {
+        "name": "Small sturdy box",
+        "how": "household",
+        "cost_cad_low": 0,
+        "cost_cad_high": 0,
+        "note": "Holds the button and the mouse. A thick gift box or a food container works."
+      },
+      {
+        "name": "Electrical tape or heat-shrink tubing",
+        "how": "household",
+        "cost_cad_low": 0,
+        "cost_cad_high": 0,
+        "note": "Covers the soldered joints."
+      }
+    ],
+    "fabrication": {"part_id": null, "label": null, "print": false, "cardboard": false},
+    "tools": ["Soldering iron and solder", "Small Phillips screwdriver", "Wire strippers", "Drill or craft knife for the button hole"],
+    "build_time_minutes": {"none": 75},
+    "difficulty": "moderate",
+    "requires_soldering": true,
+    "requires_programming": false,
+    "proof_test": "Press the big button ten times: the computer registers ten left clicks, and the mouse's own left button still works.",
+    "preserves_assembly": "Keeps the mouse's board and cable: the big button is wired in parallel with the left-button switch, so the computer still sees a normal mouse.",
+    "use_venue_categories": ["library", "school", "community_centre"],
+    "use_summary": "Someone with limited hand movement could use a big, easy-to-press button to work a public computer.",
+    "upgrade_path": "Add a 3.5 mm socket so standard accessibility switches can plug in too.",
+    "has_guide": false
+  },
+  {
+    "id": "pedal_page_turner",
+    "title": "Foot-pedal page turner",
+    "tagline": "Step on a pedal to turn the page of your sheet music.",
+    "what_it_does": "The mouse sits inside a hinged pedal so your foot presses its left button. Sheet music shown as a full-screen slideshow turns one page with each press.",
+    "who_uses_it": "Musicians in a school or community music program who need both hands on their instrument, and anyone who reads with limited hand use.",
+    "requires": [
+      {
+        "component_type": "wired_mouse_assembly",
+        "label": "Wired USB mouse, kept intact",
+        "test_id": "button_test",
+        "satisfied_by": []
+      },
+      {
+        "component_type": "mouse_button",
+        "label": "Left button for the pedal",
+        "test_id": "button_test",
+        "satisfied_by": ["wired_mouse_assembly"]
+      }
+    ],
+    "needs": [
+      {
+        "name": "Pedal shell, 3D printed",
+        "how": "fabricate",
+        "cost_cad_low": 1.5,
+        "cost_cad_high": 4,
+        "note": "ReCircuit doesn't generate this part yet: adapt an open pedal design to your mouse's measurements. It takes about 60 to 150 g of PLA or PETG.",
+        "mode": "print"
+      },
+      {
+        "name": "Computer or tablet showing the music",
+        "how": "borrow",
+        "cost_cad_low": 0,
+        "cost_cad_high": 0,
+        "note": "Show the sheet music as a full-screen slideshow or PDF presentation, where a click turns the page."
+      },
+      {
+        "name": "Non-slip mat",
+        "how": "household",
+        "cost_cad_low": 0,
+        "cost_cad_high": 0,
+        "note": "Keeps the pedal from creeping across the floor.",
+        "optional": true
+      }
+    ],
+    "fabrication": {"part_id": null, "label": "pedal shell", "print": true, "cardboard": false},
+    "tools": ["Ruler or calipers", "Small screwdriver"],
+    "tools_print": ["3D printer with PLA or PETG filament"],
+    "build_time_minutes": {"print": 240},
+    "difficulty": "moderate",
+    "requires_soldering": false,
+    "requires_programming": false,
+    "proof_test": "Open a five-page PDF as a full-screen slideshow and press the pedal four times: you land on page 5, with no missed or doubled turns.",
+    "preserves_assembly": "Keeps the whole mouse: each press is a normal left click, so any slideshow or PDF viewer understands it.",
+    "use_venue_categories": ["school", "community_centre", "library"],
+    "use_summary": "Musicians in a music program could turn their sheet-music pages hands-free.",
+    "upgrade_path": "Add a second pedal on the right button to go back a page.",
+    "has_guide": false
+  },
+  {
+    "id": "audio_guide",
+    "title": "Push-to-listen audio point",
+    "tagline": "Press a button to hear a short story about what's in front of you.",
+    "what_it_does": "A mouse button plays a short recording through reused speakers or headphones. The recording sits open in the browser with the pointer resting on its play button, so one press plays it and the next press pauses it.",
+    "who_uses_it": "Visitors to a museum, library display or heritage spot who want the story behind an object, including people who find small print hard to read.",
+    "requires": [
+      {
+        "component_type": "usb_speaker_assembly",
+        "label": "Speakers or headphones",
+        "test_id": null,
+        "satisfied_by": ["speaker_driver"],
+        "if_missing": {
+          "name": "Second-hand USB speakers or wired headphones",
+          "how": "buy",
+          "cost_cad_low": 5,
+          "cost_cad_high": 20,
+          "note": "Thrift stores and repair cafés often have them. Play a sound through them before you buy."
+        }
+      },
+      {
+        "component_type": "mouse_button",
+        "label": "Push button to start the recording",
+        "test_id": "button_test",
+        "satisfied_by": ["wired_mouse_assembly", "usb_keyboard_assembly"]
+      }
+    ],
+    "needs": [
+      {
+        "name": "Computer with a web browser",
+        "how": "borrow",
+        "cost_cad_low": 0,
+        "cost_cad_high": 0,
+        "note": "Plays the recording. An old laptop is fine."
+      },
+      {
+        "name": "A short recording",
+        "how": "household",
+        "cost_cad_low": 0,
+        "cost_cad_high": 0,
+        "note": "Record a 30 to 60 second story with your phone's voice recorder."
+      },
+      {
+        "name": "Press to listen sign",
+        "how": "household",
+        "cost_cad_low": 0,
+        "cost_cad_high": 0,
+        "note": "Print it big, with an arrow to the button.",
+        "optional": true
+      }
+    ],
+    "fabrication": {"part_id": null, "label": null, "print": false, "cardboard": false},
+    "tools": ["Phone or computer to record the story", "Tape"],
+    "build_time_minutes": {"none": 45},
+    "difficulty": "easy",
+    "requires_soldering": false,
+    "requires_programming": false,
+    "proof_test": "Press the button: the story starts within a second and plays clearly at a normal speaking volume. Press it again: it pauses.",
+    "preserves_assembly": "Keeps the mouse and the speakers whole: a click is all the browser needs to play the sound.",
+    "use_venue_categories": ["museum", "library", "community_centre"],
+    "use_summary": "Visitors could press a button to hear a short story about an object or place on display.",
+    "upgrade_path": "Use the big-button switch for an easier press, or add a second button for a second language.",
+    "has_guide": false
+  },
+  {
+    "id": "garden_cam",
+    "title": "Garden bird cam",
+    "tagline": "A reused webcam watches the bird feeder for your class.",
+    "what_it_does": "A webcam taped inside a window faces a bird feeder and records visits on an old laptop, so students can count species without disturbing the birds.",
+    "who_uses_it": "School eco-clubs, garden programs and community centres running nature activities.",
+    "requires": [
+      {
+        "component_type": "usb_webcam_assembly",
+        "label": "Working USB webcam",
+        "test_id": null,
+        "satisfied_by": ["camera_module"],
+        "if_missing": {
+          "name": "Second-hand USB webcam",
+          "how": "buy",
+          "cost_cad_low": 10,
+          "cost_cad_high": 25,
+          "note": "Check that it shows a picture before you buy. Reuse programs often have spares."
+        }
+      }
+    ],
+    "needs": [
+      {
+        "name": "Computer to record on",
+        "how": "borrow",
+        "cost_cad_low": 0,
+        "cost_cad_high": 0,
+        "note": "An old laptop is fine. Any free camera app can record the video."
+      },
+      {
+        "name": "Window mount",
+        "how": "household",
+        "cost_cad_low": 0,
+        "cost_cad_high": 0,
+        "note": "Painter's tape or a suction hook holds the webcam against the glass."
+      },
+      {
+        "name": "Bird feeder and seed",
+        "how": "buy",
+        "cost_cad_low": 10,
+        "cost_cad_high": 25,
+        "note": "Only if the garden doesn't have a feeder yet.",
+        "optional": true
+      },
+      {
+        "name": "USB extension cable, 3 to 5 m",
+        "how": "buy",
+        "cost_cad_low": 8,
+        "cost_cad_high": 15,
+        "note": "Only if the computer can't sit near the window.",
+        "optional": true
+      }
+    ],
+    "fabrication": {"part_id": null, "label": null, "print": false, "cardboard": false},
+    "tools": ["Painter's tape", "Cloth to clean the window"],
+    "build_time_minutes": {"none": 30},
+    "difficulty": "easy",
+    "requires_soldering": false,
+    "requires_programming": false,
+    "proof_test": "Leave it recording for an hour: the video shows the feeder in focus, and you can spot at least one bird visit.",
+    "preserves_assembly": "Keeps the webcam whole: any computer can use it as a camera with no setup.",
+    "use_venue_categories": ["school", "community_centre", "library"],
+    "use_summary": "Students could count and identify the birds that visit a garden feeder, then share the clips.",
+    "upgrade_path": "Add free motion-detection software so it only saves clips when a bird arrives.",
+    "has_guide": false
+  },
+  {
+    "id": "encoder_knob_v2",
+    "title": "Encoder knob v2",
+    "tagline": "Move the mouse's wheel sensor into a sturdier, custom knob.",
+    "what_it_does": "The scroll encoder is desoldered from the mouse and wired to a small USB microcontroller inside a printed knob. Turning it sends zoom steps, pressing it sends next site, and you can map both to any keys you like.",
+    "who_uses_it": "The same map-display venues as the map dial, once the first version has proved itself and needs a sturdier, permanent control.",
+    "requires": [
+      {
+        "component_type": "scroll_encoder",
+        "label": "Scroll encoder from the mouse",
+        "test_id": "scroll_test",
+        "satisfied_by": ["wired_mouse_assembly", "scroll_wheel"]
+      },
+      {
+        "component_type": "microswitch",
+        "label": "Wheel-press switch",
+        "test_id": "button_test",
+        "satisfied_by": ["wired_mouse_assembly", "mouse_button"]
+      }
+    ],
+    "needs": [
+      {
+        "name": "USB microcontroller board",
+        "how": "buy",
+        "cost_cad_low": 12,
+        "cost_cad_high": 20,
+        "note": "It needs native USB so it can act as a keyboard or mouse, for example a Raspberry Pi Pico or an ATmega32U4 board."
+      },
+      {
+        "name": "Knob and base, 3D printed",
+        "how": "fabricate",
+        "cost_cad_low": 0.8,
+        "cost_cad_high": 2,
+        "note": "ReCircuit doesn't generate this part yet. It takes about 30 to 80 g of PLA.",
+        "mode": "print"
+      },
+      {
+        "name": "Computer to load the code",
+        "how": "borrow",
+        "cost_cad_low": 0,
+        "cost_cad_high": 0,
+        "note": "Free tools such as CircuitPython or the Arduino IDE run on it."
+      },
+      {
+        "name": "Four short wires",
+        "how": "household",
+        "cost_cad_low": 0,
+        "cost_cad_high": 0,
+        "note": "Strip them from a dead USB cable."
+      },
+      {
+        "name": "USB cable for the microcontroller",
+        "how": "household",
+        "cost_cad_low": 0,
+        "cost_cad_high": 0,
+        "note": "Usually the same kind as a phone charging cable."
+      }
+    ],
+    "fabrication": {"part_id": null, "label": "knob and base", "print": true, "cardboard": false},
+    "tools": ["Soldering iron and solder", "Desoldering pump or braid", "Wire strippers", "Small Phillips screwdriver"],
+    "tools_print": ["3D printer with PLA filament"],
+    "build_time_minutes": {"print": 240},
+    "difficulty": "hard",
+    "requires_soldering": true,
+    "requires_programming": true,
+    "proof_test": "Turn the knob five clicks: the map zooms five steps. Press it: the map jumps to the next site. Unplug it and plug it back in: it still works with no extra software.",
+    "preserves_assembly": null,
+    "use_venue_categories": ["library", "museum", "community_centre"],
+    "use_summary": "Visitors could turn a sturdier, permanent knob to explore a shared map or a local-history timeline.",
+    "upgrade_path": null,
+    "has_guide": false
+  }
+]

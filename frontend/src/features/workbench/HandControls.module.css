@@ -1,0 +1,131 @@
+.controls {
+  display: grid;
+  gap: var(--rc-space-3);
+}
+
+.header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--rc-space-3);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--rc-radius-m);
+  background: var(--rc-paper-sunk);
+  color: var(--rc-pcb);
+}
+
+.copy {
+  display: grid;
+  gap: var(--rc-space-1);
+}
+
+.copy h3 {
+  font-size: var(--rc-text-m);
+}
+
+.copy p,
+.privacy,
+.error {
+  color: var(--rc-ink-2);
+  font-size: var(--rc-text-s);
+}
+
+.active {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  gap: var(--rc-space-3);
+  align-items: start;
+}
+
+.preview {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--rc-bench-line);
+  border-radius: var(--rc-radius-m);
+  background: var(--rc-bench);
+}
+
+.preview video,
+.preview canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(-1);
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.floating {
+  display: grid;
+  gap: 4px;
+}
+
+.floating .privacy {
+  border-radius: var(--rc-radius-s);
+  background: var(--rc-bench);
+  color: var(--rc-bench-text);
+  font-size: var(--rc-text-xs);
+  line-height: 1.25;
+  padding: 4px 6px;
+}
+
+.status {
+  position: absolute;
+  bottom: var(--rc-space-2);
+  left: var(--rc-space-2);
+  right: var(--rc-space-2);
+  display: flex;
+  justify-self: start;
+  width: max-content;
+  max-width: calc(100% - 2 * var(--rc-space-2));
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: var(--rc-radius-pill);
+  background: rgb(20 20 20 / 0.88);
+  color: #f4f4f4;
+  font-size: var(--rc-text-xs);
+}
+
+.status::before {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+  content: '';
+}
+
+.preview[data-engaged='true'] .status {
+  color: #ffc59b;
+  border-color: #ffc59b;
+}
+
+.error {
+  color: var(--rc-bad);
+}
+
+@media (max-width: 600px) {
+  .header {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .header button {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .active {
+    grid-template-columns: minmax(0, 260px);
+  }
+}

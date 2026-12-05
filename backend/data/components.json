@@ -1,0 +1,196 @@
+[
+  {
+    "id": "scroll_wheel",
+    "label": "Scroll wheel",
+    "what_it_does": "A ridged wheel you roll with a fingertip. Each notch of rotation becomes one scroll step the computer understands.",
+    "why_useful": "It is a ready-made rotary control: a dial for zooming a map, scrubbing a timeline or picking items, with no wiring at all.",
+    "how_to_check": "Plug the mouse in and roll the wheel through the five on-screen targets. If every target lights up, the wheel and the sensor under it work.",
+    "test_id": "scroll_test",
+    "tags": ["input", "rotary", "dial"]
+  },
+  {
+    "id": "scroll_encoder",
+    "label": "Scroll encoder (inside)",
+    "what_it_does": "The small sensor under the wheel that counts each notch. It is usually a mechanical rotary encoder, sometimes an optical one.",
+    "why_useful": "On its own it can become a knob for a microcontroller project, which is a later upgrade.",
+    "how_to_check": "If the scroll test passes, it works. Its exact part number can stay unknown until you open the mouse and read the markings.",
+    "test_id": "scroll_test",
+    "tags": ["input", "rotary"]
+  },
+  {
+    "id": "mouse_button",
+    "label": "Mouse buttons (left and right)",
+    "what_it_does": "Two clicky buttons at the front of the shell, plus a third button under the wheel on most mice.",
+    "why_useful": "Durable switches rated for millions of presses. They work well as yes/no voting buttons or inside a foot pedal.",
+    "how_to_check": "Run the click test: press the left button, the right button and the wheel once each.",
+    "test_id": "button_test",
+    "tags": ["input", "switch"]
+  },
+  {
+    "id": "microswitch",
+    "label": "Microswitches (inside)",
+    "what_it_does": "Tiny switches under each button that make the click you feel and hear.",
+    "why_useful": "They can be wired to a big arcade button to make an accessibility switch, which needs soldering.",
+    "how_to_check": "If the click test passes, the microswitches work.",
+    "test_id": "button_test",
+    "tags": ["input", "switch"]
+  },
+  {
+    "id": "optical_sensor",
+    "label": "Optical motion sensor (underside)",
+    "what_it_does": "A tiny camera and light on the underside that track the desk surface to move the pointer.",
+    "why_useful": "Not needed for a dial. Inside the cradle the mouse stays still, so the pointer does not drift.",
+    "how_to_check": "Slide the mouse on a desk and watch the pointer move.",
+    "tags": ["sensor"]
+  },
+  {
+    "id": "controller_board",
+    "label": "USB controller board (inside)",
+    "what_it_does": "The small circuit board that turns wheel, button and sensor signals into standard USB messages the computer understands.",
+    "why_useful": "It already speaks USB to any computer. Keep it, and you do not need to buy or program a microcontroller.",
+    "how_to_check": "If the computer reacts to the wheel, the keys or the buttons, the board works.",
+    "test_id": "scroll_test",
+    "tags": ["electronics", "usb"]
+  },
+  {
+    "id": "usb_cable",
+    "label": "USB cable",
+    "what_it_does": "Carries power and data between the device and the computer.",
+    "why_useful": "Powers the build from the laptop, so no batteries are needed.",
+    "how_to_check": "If the device responds when plugged in, the cable works. Also look for cuts or bare wire near both ends.",
+    "test_id": "scroll_test",
+    "tags": ["cable", "usb"]
+  },
+  {
+    "id": "usb_plug",
+    "label": "USB-A plug",
+    "what_it_does": "The rectangular connector that plugs into the computer.",
+    "why_useful": "A standard plug that works with nearly any laptop. Newer laptops need a USB-C adapter.",
+    "how_to_check": "Look for bent or rusty contacts. The device responding when plugged in proves it works.",
+    "tags": ["connector", "usb"]
+  },
+  {
+    "id": "shell",
+    "label": "Plastic shell",
+    "what_it_does": "The outer case that holds the boards, buttons and other parts in place.",
+    "why_useful": "Keeping it closed keeps everything aligned. The cradle grips around a mouse shell.",
+    "how_to_check": "Look for cracks near openings and along the seams.",
+    "tags": ["housing"]
+  },
+  {
+    "id": "led",
+    "label": "Sensor LED (inside)",
+    "what_it_does": "Lights the desk surface for the optical sensor. It is often red, sometimes invisible infrared.",
+    "why_useful": "Not needed for this build.",
+    "how_to_check": "Look for a glow under the mouse while it is plugged in. Infrared ones show no visible light.",
+    "tags": ["light"]
+  },
+  {
+    "id": "key_switch_matrix",
+    "label": "Key switches (inside)",
+    "what_it_does": "A grid of switches or rubber domes under the keys, wired so the keyboard's board can tell which key you pressed.",
+    "why_useful": "Every key is a ready-made button. With the keyboard kept whole, a few keys can work a voting station or a simple control panel.",
+    "how_to_check": "Plug the keyboard in and type every letter in a text box. Each key that types works.",
+    "tags": ["input", "switch"]
+  },
+  {
+    "id": "keycap",
+    "label": "Keycaps",
+    "what_it_does": "The plastic caps you press on a keyboard.",
+    "why_useful": "Easy to relabel with stickers for a voting station or a control panel.",
+    "how_to_check": "Press each one. It should spring back and not stick.",
+    "tags": ["input"]
+  },
+  {
+    "id": "camera_module",
+    "label": "Camera",
+    "what_it_does": "A small lens and image sensor that turn light into video.",
+    "why_useful": "A working webcam can watch a bird feeder or a 3D print, with no wiring at all.",
+    "how_to_check": "Plug it in and open a camera or video-call app. Look for a clear, moving picture.",
+    "tags": ["sensor", "camera", "usb"]
+  },
+  {
+    "id": "microphone",
+    "label": "Microphone",
+    "what_it_does": "Picks up sound through a few tiny holes in the case.",
+    "why_useful": "Can record short stories for an audio guide or check how loud a room gets.",
+    "how_to_check": "Record a few seconds in a voice recorder app and play it back.",
+    "tags": ["sensor", "audio"]
+  },
+  {
+    "id": "speaker_driver",
+    "label": "Speaker",
+    "what_it_does": "The cone or small disc that moves air to make sound.",
+    "why_useful": "Gives a project a voice: an audio guide, a chime or a talking sign.",
+    "how_to_check": "Play a sound through it at low volume. Listen for crackles or buzzing.",
+    "tags": ["output", "audio"]
+  },
+  {
+    "id": "amplifier_board",
+    "label": "Amplifier board (inside)",
+    "what_it_does": "Boosts a weak audio signal so the speakers can play it loudly.",
+    "why_useful": "In USB speakers it runs on 5 V from the computer, so you do not need a separate power supply.",
+    "how_to_check": "If the speakers play sound when plugged in, the amplifier works.",
+    "tags": ["electronics", "audio"]
+  },
+  {
+    "id": "usb_hub_chip",
+    "label": "USB hub chip (inside)",
+    "what_it_does": "Splits one USB connection into several, so a keyboard or monitor can offer extra ports.",
+    "why_useful": "Lets one cable carry more than one device in a bigger build.",
+    "how_to_check": "Plug something into the extra port and see whether the computer finds it.",
+    "tags": ["electronics", "usb"]
+  },
+  {
+    "id": "power_supply",
+    "label": "Mains power supply (inside)",
+    "what_it_does": "Converts wall power into the low voltage the electronics use.",
+    "why_useful": "Not for reuse in these builds. It carries mains voltage, and its capacitors can stay charged after you unplug it.",
+    "how_to_check": "Do not open it. If the device works when plugged in, the supply works.",
+    "hazard": "mains_voltage",
+    "tags": ["power", "hazard"]
+  },
+  {
+    "id": "li_ion_battery",
+    "label": "Lithium-ion battery (inside)",
+    "what_it_does": "The rechargeable battery pack that powers laptops and phones.",
+    "why_useful": "Not for reuse in these builds. A punctured, bent or swollen cell can catch fire.",
+    "how_to_check": "Do not open the device to check it. If the case bulges, stop charging it and take it to a battery drop-off.",
+    "hazard": "lithium_battery",
+    "tags": ["power", "hazard"]
+  },
+  {
+    "id": "crt_tube",
+    "label": "Picture tube (CRT)",
+    "what_it_does": "The deep glass tube in old TVs and monitors that draws the picture.",
+    "why_useful": "Not reusable here. It can hold a high-voltage charge long after it is unplugged, and its glass contains lead.",
+    "how_to_check": "Do not open the case. Take the whole monitor or TV to an e-waste depot that accepts CRTs.",
+    "hazard": "crt",
+    "tags": ["display", "hazard"]
+  },
+  {
+    "id": "display_panel",
+    "label": "Display panel",
+    "what_it_does": "The flat screen (LCD or OLED) that shows the picture.",
+    "why_useful": "Rarely worth removing: it is thin, fragile and tied to its own driver board. Leave it in the device.",
+    "how_to_check": "Turn the device on and look for dead pixels, lines or cracks.",
+    "tags": ["display"]
+  },
+  {
+    "id": "aa_battery",
+    "label": "AA or AAA batteries",
+    "what_it_does": "Single-use or rechargeable batteries that power wireless mice, keyboards and remotes.",
+    "why_useful": "Not part of any build. Take them out before you drop off the device: loose batteries can short and start fires in collection bins.",
+    "how_to_check": "Open the battery cover. Tape the ends of used batteries before you take them to a battery drop-off.",
+    "hazard": "battery_disposal",
+    "tags": ["power", "hazard"]
+  },
+  {
+    "id": "other",
+    "label": "Other part",
+    "what_it_does": "A part ReCircuit does not have in its database yet.",
+    "why_useful": "It may still be useful. Ask at a repair café before you throw it away.",
+    "how_to_check": "Look for markings or a model number on the part.",
+    "tags": []
+  }
+]

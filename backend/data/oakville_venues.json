@@ -1,0 +1,566 @@
+[
+  {
+    "id": "opl_central_branch",
+    "name": "Oakville Public Library – Central Branch",
+    "address": "120 Navy Street, Oakville, ON L6J 2Z4",
+    "lng": -79.6709155,
+    "lat": 43.4439675,
+    "layer": "use",
+    "category": "library",
+    "summary": "Oakville Public Library's downtown branch. Its Oakville Room holds the library's local and family history collections, including historical maps, historical images and newspaper records.",
+    "potential_uses": [
+      {
+        "project_id": "map_dial",
+        "title": "Local-history map dial",
+        "what_visitors_do": "Visitors could turn the dial to zoom from the whole town into the downtown streets around the library, then compare what they see with the historical maps in the Oakville Room.",
+        "who_it_helps": "Residents tracing the history of their street or family, students doing local-history projects, and newcomers getting to know Oakville.",
+        "what_needs_to_happen": [
+          "Talk to the library's Local Collections Librarian about a small map-dial display near the Oakville Room.",
+          "Find a table spot and a library computer or screen that can run the map page.",
+          "Agree who checks the dial each week and who staff should tell if it stops working.",
+          "Place the dial and screen where someone using a wheelchair can reach and see them.",
+          "Label it as a community-built device, with a short card on how to use it."
+        ]
+      }
+    ],
+    "services": [
+      "Local and family history collections in the Oakville Room: microfilm, newspaper records, historical images, Ontario land records and historical maps",
+      "Oakville Room computer you can reserve for microfilm and FamilySearch research",
+      "3D printing on an Ultimaker 2+ after OPL's 3D Printing Certification (PLA costs $0.10 per gram plus HST)"
+    ],
+    "accepts": [],
+    "not_accepted": [],
+    "accepting_donations": null,
+    "requesting_device": null,
+    "verification": {
+      "status": "verified",
+      "source_url": "https://www.opl.ca/locations",
+      "source_title": "Locations | Oakville Public Library",
+      "checked": "2026-12-05",
+      "note": "Oakville Room collections confirmed on OPL's Local History and Family History page, and 3D printing on its Creation Zone Equipment page. Hours vary; check before going."
+    },
+    "website": "https://opl.ca/Library-Services/Local-History-and-Family-History"
+  },
+  {
+    "id": "oakville_museum_erchless",
+    "name": "Oakville Museum at Erchless Estate",
+    "address": "8 Navy Street, Oakville, ON L6J 2Y5",
+    "lng": -79.6667248,
+    "lat": 43.4419246,
+    "layer": "use",
+    "category": "museum",
+    "summary": "The Town of Oakville's museum at Erchless Estate, with galleries and collections on the town's history. General admission is by donation.",
+    "potential_uses": [
+      {
+        "project_id": "map_dial",
+        "title": "Then-and-now map dial",
+        "what_visitors_do": "Visitors could turn the dial to zoom from the whole town into the streets around Erchless Estate, then press the wheel to jump between places the museum chooses to highlight.",
+        "who_it_helps": "Families and school groups visiting the museum, and anyone curious about how Oakville grew.",
+        "what_needs_to_happen": [
+          "Talk to the museum staff about whether a map dial fits a current or upcoming exhibit.",
+          "Agree which places to highlight, and find a computer and screen the museum already has.",
+          "Agree who checks the dial during opening hours.",
+          "Pick a spot that can be reached from a wheelchair.",
+          "Label it as a community-built device."
+        ]
+      },
+      {
+        "project_id": "audio_guide",
+        "title": "Exhibit audio stop",
+        "what_visitors_do": "Visitors could press play to hear a short recorded story about an object in the galleries.",
+        "who_it_helps": "Visitors who would rather listen than read, including people with low vision.",
+        "what_needs_to_happen": [
+          "Ask the museum staff which objects they would want short stories for.",
+          "Record the clips with staff or volunteers, and have staff check them for accuracy.",
+          "Find a spot where the sound won't disturb other visitors.",
+          "Make sure the controls can be reached from a wheelchair.",
+          "Label it as community-built and agree who checks that it still works."
+        ]
+      }
+    ],
+    "services": [],
+    "accepts": [],
+    "not_accepted": [],
+    "accepting_donations": null,
+    "requesting_device": null,
+    "verification": {
+      "status": "verified",
+      "source_url": "https://www.oakville.ca/parks-recreation-culture/arts-culture/oakville-museum/",
+      "source_title": "Oakville Museum | Town of Oakville",
+      "checked": "2026-12-05",
+      "note": "Open 1 to 4:30 p.m., Tuesday to Sunday; closed Mondays. Check before going."
+    },
+    "website": "https://www.oakville.ca/parks-recreation-culture/arts-culture/oakville-museum/"
+  },
+  {
+    "id": "opl_clearview_branch",
+    "name": "Oakville Public Library – Clearview Branch",
+    "address": "2860 Kingsway Drive, Oakville, ON L6J 6R3",
+    "lng": -79.6613818,
+    "lat": 43.5014762,
+    "layer": "use",
+    "category": "library",
+    "summary": "A neighbourhood branch of Oakville Public Library in the Clearview area. It has a 3D printer you can book after OPL's 3D Printing Certification.",
+    "potential_uses": [
+      {
+        "project_id": "map_dial",
+        "title": "Neighbourhood map dial",
+        "what_visitors_do": "Visitors could turn the dial to zoom from the whole town into the streets around the branch, then press the wheel to step through the community sites marked on the map.",
+        "who_it_helps": "Kids and families looking for places to go nearby, and newcomers learning their way around Oakville.",
+        "what_needs_to_happen": [
+          "Talk to the branch staff about a small map-dial station.",
+          "Find a spot next to a library computer or screen the branch already has.",
+          "Agree who checks the dial and who staff should tell if it stops working.",
+          "Make sure the dial and screen can be reached from a wheelchair.",
+          "Label it as a community-built device."
+        ]
+      }
+    ],
+    "services": [
+      "3D printing on an Ultimaker 2+ after OPL's 3D Printing Certification (PLA costs $0.10 per gram plus HST)"
+    ],
+    "accepts": [],
+    "not_accepted": [],
+    "accepting_donations": null,
+    "requesting_device": null,
+    "verification": {
+      "status": "verified",
+      "source_url": "https://www.opl.ca/locations",
+      "source_title": "Locations | Oakville Public Library",
+      "checked": "2026-12-05",
+      "note": "Hours change with the school year; check before going."
+    },
+    "website": "https://www.opl.ca/locations"
+  },
+  {
+    "id": "opl_white_oaks_branch",
+    "name": "Oakville Public Library – White Oaks Branch",
+    "address": "1070 McCraney Street East, Oakville, ON L6H 2R6",
+    "lng": -79.7017899,
+    "lat": 43.4634315,
+    "layer": "use",
+    "category": "library",
+    "summary": "A branch of Oakville Public Library on McCraney Street East. It has a 3D printer you can book after OPL's 3D Printing Certification.",
+    "potential_uses": [
+      {
+        "project_id": "map_dial",
+        "title": "Walk-and-bike route dial",
+        "what_visitors_do": "Visitors could turn the dial to zoom from the whole town into the streets near the branch and plan a walking or cycling route before they head out.",
+        "who_it_helps": "Students and residents who get around on foot or by bike.",
+        "what_needs_to_happen": [
+          "Talk to the branch staff about a small map-dial station.",
+          "Find a spot next to a library computer or screen the branch already has.",
+          "Agree who checks the dial and who staff should tell if it stops working.",
+          "Make sure the dial and screen can be reached from a wheelchair.",
+          "Label it as a community-built device."
+        ]
+      }
+    ],
+    "services": [
+      "3D printing on an Ultimaker 2+ after OPL's 3D Printing Certification (PLA costs $0.10 per gram plus HST)"
+    ],
+    "accepts": [],
+    "not_accepted": [],
+    "accepting_donations": null,
+    "requesting_device": null,
+    "verification": {
+      "status": "verified",
+      "source_url": "https://www.opl.ca/locations",
+      "source_title": "Locations | Oakville Public Library",
+      "checked": "2026-12-05",
+      "note": "Hours vary; check before going."
+    },
+    "website": "https://www.opl.ca/locations"
+  },
+  {
+    "id": "opl_woodside_branch",
+    "name": "Oakville Public Library – Woodside Branch",
+    "address": "1274 Rebecca Street, Oakville, ON L6L 1Z2",
+    "lng": -79.6983344,
+    "lat": 43.4172546,
+    "layer": "use",
+    "category": "library",
+    "summary": "A branch of Oakville Public Library on Rebecca Street. 3D printing is currently unavailable here.",
+    "potential_uses": [
+      {
+        "project_id": "map_dial",
+        "title": "Neighbourhood map dial",
+        "what_visitors_do": "Visitors could turn the dial to zoom from the whole town into the streets around the branch, then press the wheel to hop between the community sites marked on the map.",
+        "who_it_helps": "Residents planning a trip across town, and newcomers learning the area.",
+        "what_needs_to_happen": [
+          "Talk to the branch staff about a small map-dial station.",
+          "Find a spot next to a library computer or screen the branch already has.",
+          "Agree who checks the dial and who staff should tell if it stops working.",
+          "Make sure the dial and screen can be reached from a wheelchair.",
+          "Label it as a community-built device."
+        ]
+      }
+    ],
+    "services": [],
+    "accepts": [],
+    "not_accepted": [],
+    "accepting_donations": null,
+    "requesting_device": null,
+    "verification": {
+      "status": "verified",
+      "source_url": "https://www.opl.ca/locations",
+      "source_title": "Locations | Oakville Public Library",
+      "checked": "2026-12-05",
+      "note": "OPL says 3D printing is currently unavailable at this branch. Hours vary; check before going."
+    },
+    "website": "https://www.opl.ca/locations"
+  },
+  {
+    "id": "iroquois_ridge_cc",
+    "name": "Iroquois Ridge Community Centre",
+    "address": "1051 Glenashton Drive, Oakville, ON L6H 6Z4",
+    "lng": -79.7012072,
+    "lat": 43.488107,
+    "layer": "use",
+    "category": "community_centre",
+    "summary": "A Town of Oakville community centre with pools, a gym, a fitness centre, an older adults centre and the Iroquois Ridge library branch. Nearby Glenashton Park has a skateboard park, tennis and pickleball courts, and the town's only bocce court.",
+    "potential_uses": [
+      {
+        "project_id": "map_dial",
+        "title": "Parks and trails dial",
+        "what_visitors_do": "Visitors could turn the dial to zoom from the whole town into nearby Glenashton Park and the streets around the centre, then look for trails and parks to try next.",
+        "who_it_helps": "Older adults planning a walk, families looking for a new park, and newcomers learning the area.",
+        "what_needs_to_happen": [
+          "Talk to the centre staff and the library branch staff about a shared spot for the dial.",
+          "Find a screen or computer the centre or branch already has.",
+          "Agree who checks the dial each week.",
+          "Place it where someone using a wheelchair can reach the dial and see the screen.",
+          "Label it as a community-built device."
+        ]
+      }
+    ],
+    "services": [],
+    "accepts": [],
+    "not_accepted": [],
+    "accepting_donations": null,
+    "requesting_device": null,
+    "verification": {
+      "status": "verified",
+      "source_url": "https://oakville.ca/parks-recreation-culture/facilities-rentals/facility-locations/community-centres",
+      "source_title": "Community Centres | Town of Oakville",
+      "checked": "2026-12-05",
+      "note": "OPL says the Creation Zone and 3D printing at the Iroquois Ridge Branch are paused for now. Hours vary; check before going."
+    },
+    "website": "https://oakville.ca/parks-recreation-culture/facilities-rentals/facility-locations/community-centres"
+  },
+  {
+    "id": "river_oaks_cc",
+    "name": "River Oaks Community Centre",
+    "address": "2400 Sixth Line, Oakville, ON L6H 3M8",
+    "lng": -79.724126,
+    "lat": 43.4708108,
+    "layer": "use",
+    "category": "community_centre",
+    "summary": "A Town of Oakville community centre with a twin-pad arena, a fitness centre with an indoor track, and activities for ages 50+ run by the River Oaks Mature Adults Club. It also has a self-serve OPL Express spot for picking up and returning library items.",
+    "potential_uses": [
+      {
+        "project_id": "map_dial",
+        "title": "Walking route dial",
+        "what_visitors_do": "Visitors could turn the dial to zoom from the whole town into the streets around the centre and look for walking routes, trails and parks to try.",
+        "who_it_helps": "Adults 50+ in the River Oaks Mature Adults Club and other residents looking for a new walk.",
+        "what_needs_to_happen": [
+          "Talk to the centre staff and the River Oaks Mature Adults Club about where the dial would get used.",
+          "Find a spot near a screen or computer the centre already has.",
+          "Agree who checks the dial each week.",
+          "Make sure it can be reached from a wheelchair.",
+          "Label it as a community-built device."
+        ]
+      },
+      {
+        "project_id": "poll_station",
+        "title": "One-question poll",
+        "what_visitors_do": "Visitors could press a button to answer a one-question poll, such as which new activity they would like the centre to try.",
+        "who_it_helps": "Centre staff and club organisers planning activities, and visitors who skip paper surveys.",
+        "what_needs_to_happen": [
+          "Agree on a question with the centre staff, and how often it changes.",
+          "Find a spot near the entrance where people pass.",
+          "Agree who reads the results and shares them back.",
+          "Make sure the buttons can be reached from a wheelchair.",
+          "Label it as a community-built device."
+        ]
+      }
+    ],
+    "services": [],
+    "accepts": [],
+    "not_accepted": [],
+    "accepting_donations": null,
+    "requesting_device": null,
+    "verification": {
+      "status": "verified",
+      "source_url": "https://oakville.ca/parks-recreation-culture/facilities-rentals/facility-locations/community-centres",
+      "source_title": "Community Centres | Town of Oakville",
+      "checked": "2026-12-05",
+      "note": "OPL Express spot and postal code from OPL's Locations page. Hours vary; check before going."
+    },
+    "website": "https://oakville.ca/parks-recreation-culture/facilities-rentals/facility-locations/community-centres"
+  },
+  {
+    "id": "queen_elizabeth_park_cc",
+    "name": "Queen Elizabeth Park Community and Cultural Centre",
+    "address": "2302 Bridge Road, Oakville, ON L6L 3L5",
+    "lng": -79.7209853,
+    "lat": 43.4065393,
+    "layer": "use",
+    "category": "community_centre",
+    "summary": "A Town of Oakville community and cultural centre with a pool, gyms, fine arts and digital studios, galleries, and youth and older adults centres. It also has a self-serve OPL Express spot.",
+    "potential_uses": [
+      {
+        "project_id": "map_dial",
+        "title": "Exhibition map dial",
+        "what_visitors_do": "Visitors to a community exhibition in the centre's galleries could turn the dial to zoom from the whole town into the places the exhibition is about.",
+        "who_it_helps": "Local artists and community groups showing work about Oakville places, and the people who come to see it.",
+        "what_needs_to_happen": [
+          "Talk to the centre staff about the Town's Public Art & Exhibitions process for its galleries.",
+          "Pair the dial with an exhibition about places in Oakville.",
+          "Find a screen or computer for the map, and agree who checks the dial during the show.",
+          "Place it where someone using a wheelchair can reach the dial and see the screen.",
+          "Label it as a community-built device."
+        ]
+      },
+      {
+        "project_id": "poll_station",
+        "title": "Program feedback poll",
+        "what_visitors_do": "Visitors could press a button on their way out to answer a one-question poll about the centre's programs.",
+        "who_it_helps": "Centre staff planning programs, and visitors who would not fill in a longer survey.",
+        "what_needs_to_happen": [
+          "Agree on a question with the centre staff, and how often it changes.",
+          "Find a spot near the entrance where people pass.",
+          "Agree who reads the results and shares them back.",
+          "Make sure the buttons can be reached from a wheelchair.",
+          "Label it as a community-built device."
+        ]
+      }
+    ],
+    "services": [],
+    "accepts": [],
+    "not_accepted": [],
+    "accepting_donations": null,
+    "requesting_device": null,
+    "verification": {
+      "status": "verified",
+      "source_url": "https://oakville.ca/parks-recreation-culture/facilities-rentals/facility-locations/community-centres",
+      "source_title": "Community Centres | Town of Oakville",
+      "checked": "2026-12-05",
+      "note": "The Town's page lists 2302 Bridge Road, but its directions link says 2301 Bridge Road; the postal code is from OPL's Locations page. Hours vary; check before going."
+    },
+    "website": "https://oakville.ca/parks-recreation-culture/facilities-rentals/facility-rentals/queen-elizabeth-park-community-and-cultural-centre"
+  },
+  {
+    "id": "opl_glen_abbey_creation_zone",
+    "name": "Creation Zone at Glen Abbey Branch (Oakville Public Library)",
+    "address": "1415 Third Line, Oakville, ON L6M 3G2",
+    "lng": -79.739149,
+    "lat": 43.4357377,
+    "layer": "build",
+    "category": "makerspace",
+    "summary": "One of Oakville Public Library's do-it-yourself makerspaces, in the Glen Abbey Branch at Glen Abbey Community Centre. You can book its 3D printer and other equipment in two-hour slots and pay only for materials.",
+    "potential_uses": [],
+    "services": [
+      "3D printer (Ultimaker 2+); complete OPL's 3D Printing Certification first",
+      "PLA filament at $0.10 per gram plus HST",
+      "Cricut Maker cutting machine",
+      "Photo and film scanner",
+      "Sewing machine and serger",
+      "iMac workstations with Cura, Adobe Creative Suite and Cricut Design Space",
+      "Equipment booking in two-hour slots for makers working on their own"
+    ],
+    "accepts": [],
+    "not_accepted": [],
+    "accepting_donations": null,
+    "requesting_device": null,
+    "verification": {
+      "status": "verified",
+      "source_url": "https://opl.ca/library-services/technology/creation-zone",
+      "source_title": "Creation Zone | Oakville Public Library",
+      "checked": "2026-12-05",
+      "note": "You need an OPL library card and must be 13 or older, or come with an adult. Equipment from OPL's Creation Zone Equipment page. 3D prints longer than 3 hours need the branch's OK. Hours vary; check before going."
+    },
+    "website": "https://opl.ca/library-services/technology/creation-zone"
+  },
+  {
+    "id": "opl_sixteen_mile_creation_zone",
+    "name": "Creation Zone at Sixteen Mile Branch (Oakville Public Library)",
+    "address": "3070 Neyagawa Boulevard, Oakville, ON L6M 0P4",
+    "lng": -79.7493311,
+    "lat": 43.4659125,
+    "layer": "build",
+    "category": "makerspace",
+    "summary": "One of Oakville Public Library's do-it-yourself makerspaces, in the Sixteen Mile Branch at Sixteen Mile Sports Complex. You can book its 3D printer and other equipment in two-hour slots and pay only for materials.",
+    "potential_uses": [],
+    "services": [
+      "3D printer (Ultimaker 2+); complete OPL's 3D Printing Certification first",
+      "PLA filament at $0.10 per gram plus HST",
+      "Cricut Maker cutting machine",
+      "Photo and film scanner",
+      "Sewing machine and serger",
+      "Equipment booking in two-hour slots for makers working on their own"
+    ],
+    "accepts": [],
+    "not_accepted": [],
+    "accepting_donations": null,
+    "requesting_device": null,
+    "verification": {
+      "status": "verified",
+      "source_url": "https://opl.ca/library-services/technology/creation-zone",
+      "source_title": "Creation Zone | Oakville Public Library",
+      "checked": "2026-12-05",
+      "note": "You need an OPL library card and must be 13 or older, or come with an adult. Equipment from OPL's Creation Zone Equipment page. 3D prints longer than 3 hours need the branch's OK. Hours vary; check before going."
+    },
+    "website": "https://opl.ca/library-services/technology/creation-zone"
+  },
+  {
+    "id": "oakville_repair_cafe_walton",
+    "name": "Oakville Repair Cafe at Walton United Church",
+    "address": "2489 Lakeshore Road West, Oakville, ON",
+    "lng": -79.7132666,
+    "lat": 43.3934477,
+    "layer": "build",
+    "category": "repair_cafe",
+    "summary": "A volunteer Repair Cafe run by the Burlington Repair Cafe group, where you bring broken small appliances, lamps, toys or fabric items and fix them with a volunteer. The next Oakville session is Saturday, January 23, 2027, 10 a.m. to 2 p.m.; reserve a time slot first.",
+    "potential_uses": [],
+    "services": [
+      "Small appliance and mechanical repairs, such as toasters, blenders, lamps and toys",
+      "Simple clothing, bag and fabric repairs",
+      "You stay, watch and help with the repair",
+      "Repairs are usually free"
+    ],
+    "accepts": [],
+    "not_accepted": [],
+    "accepting_donations": null,
+    "requesting_device": null,
+    "verification": {
+      "status": "verified",
+      "source_url": "https://burlingtonrepaircafe.ca/",
+      "source_title": "Burlington Repair Cafe (home page)",
+      "checked": "2026-12-05",
+      "note": "They don't fix items with a circuit board, TVs, computers or cell phones. Reserve a time slot through the contact form on their site."
+    },
+    "website": "https://burlingtonrepaircafe.ca/"
+  },
+  {
+    "id": "sheridan_trafalgar_repair_cafe",
+    "name": "Sheridan College Trafalgar Road Campus",
+    "address": "1430 Trafalgar Road, Oakville, ON L6H 2L1",
+    "lng": -79.6981131,
+    "lat": 43.471968,
+    "layer": "build",
+    "category": "college",
+    "summary": "Sheridan's Mission Zero team runs free Repair Café events, open to anyone, on its campuses including Oakville, where volunteer fixers help with computers, electronics and small appliances. No dates are posted, so email MissionZero@SheridanCollege.ca before you go.",
+    "potential_uses": [],
+    "services": [
+      "Repair Café events, free and open to the public",
+      "Volunteer fixers for computers, electronics, small appliances, bikes, clothes, toys and more"
+    ],
+    "accepts": [],
+    "not_accepted": [],
+    "accepting_donations": null,
+    "requesting_device": null,
+    "verification": {
+      "status": "verified",
+      "source_url": "https://missionzero.sheridancollege.ca/?page_id=90",
+      "source_title": "Sheridan Repair Café | Mission Zero",
+      "checked": "2026-12-05",
+      "note": "The page lists no upcoming dates. Sheridan's Trafalgar campus page confirms the address but doesn't list a makerspace open to the public."
+    },
+    "website": "https://missionzero.sheridancollege.ca/?page_id=90"
+  },
+  {
+    "id": "halton_waste_management_site",
+    "name": "Halton Waste Management Site",
+    "address": "5400 Regional Road 25, Milton, ON L9E 0L2",
+    "lng": -79.8297682,
+    "lat": 43.4718846,
+    "layer": "leftovers",
+    "category": "ewaste_depot",
+    "summary": "Halton Region's waste site in Milton, where residents can drop off electronics and household hazardous waste, including batteries, for free. Clear all personal information from computers and phones before you drop them off.",
+    "potential_uses": [],
+    "services": [],
+    "accepts": [
+      "Computers and modems",
+      "Monitors",
+      "TVs and receivers",
+      "Stereos and speakers",
+      "Cameras and camcorders, including security cameras",
+      "Cellphones and home phones",
+      "Printers, copiers and fax machines",
+      "Headphones",
+      "Video gaming devices",
+      "All peripherals and cables, including charging cables",
+      "Batteries (at the household hazardous waste depot)",
+      "Fluorescent lights and CFL bulbs (up to 8 per visit)",
+      "Household hazardous waste such as paints, solvents and aerosols (up to 20 litres per household per day)"
+    ],
+    "not_accepted": [
+      "Commercial loads of household hazardous waste"
+    ],
+    "accepting_donations": null,
+    "requesting_device": null,
+    "verification": {
+      "status": "verified",
+      "source_url": "https://www.halton.ca/For-Residents/Recycling-Waste/Halton-Waste-Management-Site",
+      "source_title": "Halton - Halton Waste Management Site",
+      "checked": "2026-12-05",
+      "note": "Open Monday to Saturday, 8 a.m. to 4:30 p.m., and Sundays in May and June, 8 a.m. to noon; closed on most statutory holidays. Electronics and household hazardous waste are free for residents. Halton isn't responsible for data left on devices."
+    },
+    "website": "https://www.halton.ca/For-Residents/Recycling-Waste/Halton-Waste-Management-Site"
+  },
+  {
+    "id": "staples_winston_churchill",
+    "name": "Staples Winston Churchill",
+    "address": "2460 Winston Churchill Boulevard, Oakville, ON L6H 6J5",
+    "lng": -79.6807557,
+    "lat": 43.5205166,
+    "layer": "leftovers",
+    "category": "retail_takeback",
+    "summary": "A Staples store on Winston Churchill Boulevard. Staples Canada says all its stores take back end-of-life electronics and used batteries for free recycling.",
+    "potential_uses": [],
+    "services": [],
+    "accepts": [
+      "End-of-life electronics, such as cell phones, computers, computer parts and small appliances",
+      "Used batteries"
+    ],
+    "not_accepted": [],
+    "accepting_donations": null,
+    "requesting_device": null,
+    "verification": {
+      "status": "verified",
+      "source_url": "https://www.staples.ca/a/content/sustainability",
+      "source_title": "Sustainability Pillars | Staples Canada",
+      "checked": "2026-12-05",
+      "note": "Staples says take-back runs at all its retail locations, but this store's own page doesn't list recycling. Call 905-829-1960 to check before you go."
+    },
+    "website": "https://stores.staples.ca/staples-winston-churchill-oakville"
+  },
+  {
+    "id": "staples_dorval",
+    "name": "Staples Dorval",
+    "address": "320 North Service Road West, Oakville, ON L6M 2R7",
+    "lng": -79.7038859,
+    "lat": 43.4451528,
+    "layer": "leftovers",
+    "category": "retail_takeback",
+    "summary": "A Staples store on North Service Road West. Staples Canada says all its stores take back end-of-life electronics and used batteries for free recycling.",
+    "potential_uses": [],
+    "services": [],
+    "accepts": [
+      "End-of-life electronics, such as cell phones, computers, computer parts and small appliances",
+      "Used batteries"
+    ],
+    "not_accepted": [],
+    "accepting_donations": null,
+    "requesting_device": null,
+    "verification": {
+      "status": "verified",
+      "source_url": "https://www.staples.ca/a/content/sustainability",
+      "source_title": "Sustainability Pillars | Staples Canada",
+      "checked": "2026-12-05",
+      "note": "Staples says take-back runs at all its retail locations, but this store's own page doesn't list recycling. Call 905-338-6535 to check before you go."
+    },
+    "website": "https://stores.staples.ca/staples-oakville-oakville"
+  }
+]

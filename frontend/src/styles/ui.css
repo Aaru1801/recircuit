@@ -1,0 +1,413 @@
+/* Shared primitives (rendered by src/components/ui). Feature styles live in
+   <Feature>.module.css and only use tokens; they never restyle .rc-* classes. */
+
+/* ------------------------------------------------------------------ button */
+.rc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--rc-space-2);
+  min-height: 42px;
+  padding: 0 var(--rc-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--rc-radius-m);
+  font-weight: 700;
+  font-size: var(--rc-text-s);
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background var(--rc-fast) var(--rc-ease),
+    border-color var(--rc-fast) var(--rc-ease),
+    transform var(--rc-fast) var(--rc-ease);
+  white-space: nowrap;
+}
+.rc-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.rc-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.rc-btn--primary {
+  background: var(--rc-pcb);
+  color: #fff;
+}
+.rc-btn--primary:hover:not(:disabled) {
+  background: var(--rc-pcb-strong);
+}
+.rc-btn--secondary {
+  background: var(--rc-paper-raised);
+  border-color: var(--rc-line);
+  color: var(--rc-ink);
+}
+.rc-btn--secondary:hover:not(:disabled) {
+  background: var(--rc-paper-sunk);
+  border-color: var(--rc-line-strong);
+}
+.rc-btn--ghost {
+  background: transparent;
+  color: var(--rc-ink);
+}
+.rc-btn--ghost:hover:not(:disabled) {
+  background: var(--rc-paper-sunk);
+}
+.rc-btn--signal {
+  background: var(--rc-signal);
+  color: #fff;
+}
+.rc-btn--signal:hover:not(:disabled) {
+  background: var(--rc-signal-strong);
+}
+.rc-btn--danger {
+  background: transparent;
+  border-color: var(--rc-bad);
+  color: var(--rc-bad);
+}
+.rc-btn--sm {
+  min-height: 32px;
+  padding: 0 var(--rc-space-3);
+  font-size: var(--rc-text-xs);
+}
+.rc-btn--lg {
+  min-height: 52px;
+  padding: 0 var(--rc-space-5);
+  font-size: var(--rc-text-m);
+  border-radius: 12px;
+}
+.rc-btn--block {
+  width: 100%;
+}
+
+/* ------------------------------------------------------------------- badge */
+.rc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--rc-radius-pill);
+  font-size: var(--rc-text-xs);
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.rc-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.rc-badge--neutral {
+  color: var(--rc-ink-2);
+  background: var(--rc-paper-sunk);
+}
+.rc-badge--ok,
+.rc-badge--verified {
+  color: var(--rc-ok);
+  background: var(--rc-ok-tint);
+}
+.rc-badge--warn,
+.rc-badge--unverified {
+  color: var(--rc-warn);
+  background: var(--rc-warn-tint);
+}
+.rc-badge--bad {
+  color: var(--rc-bad);
+  background: var(--rc-bad-tint);
+}
+.rc-badge--measured {
+  color: var(--rc-measured);
+  background: var(--rc-pcb-tint);
+}
+.rc-badge--approx {
+  color: var(--rc-approx);
+  background: var(--rc-copper-tint);
+}
+.rc-badge--sample {
+  color: var(--rc-ink-2);
+  background: var(--rc-paper-sunk);
+}
+.rc-badge--potential {
+  color: var(--rc-pcb);
+  background: var(--rc-pcb-tint);
+}
+.rc-badge--signal {
+  color: var(--rc-signal-strong);
+  background: var(--rc-signal-tint);
+}
+.rc-badge--info {
+  color: var(--rc-blue);
+  background: var(--rc-blue-tint);
+}
+
+/* -------------------------------------------------------------------- card */
+.rc-card {
+  background: var(--rc-paper-raised);
+  border: 1px solid var(--rc-line);
+  border-radius: var(--rc-radius-l);
+  box-shadow: var(--rc-shadow-1);
+}
+.rc-card--pad {
+  padding: var(--rc-space-5);
+}
+.rc-card--selected {
+  border-color: var(--rc-pcb);
+  box-shadow: 0 0 0 1px var(--rc-pcb), var(--rc-shadow-1);
+}
+.rc-card--bench {
+  background: var(--rc-bench);
+  border-color: var(--rc-bench-line);
+  color: var(--rc-bench-text);
+}
+
+/* ---------------------------------------------------------------- page head */
+.rc-pagehead {
+  display: grid;
+  gap: var(--rc-space-2);
+  margin-bottom: var(--rc-space-6);
+}
+.rc-pagehead__eyebrow {
+  font-family: var(--rc-font-mono);
+  font-size: var(--rc-text-xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--rc-pcb);
+}
+.rc-pagehead__lede {
+  max-width: 68ch;
+  color: var(--rc-ink-2);
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.55;
+}
+.rc-pagehead__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rc-space-3);
+  margin-top: var(--rc-space-3);
+}
+
+/* ------------------------------------------------------------------ callout */
+.rc-callout {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--rc-space-3);
+  padding: var(--rc-space-3) var(--rc-space-4);
+  border-radius: var(--rc-radius-m);
+  border: 1px solid var(--rc-line);
+  font-size: var(--rc-text-s);
+}
+.rc-callout__title {
+  font-weight: 700;
+}
+.rc-callout__icon {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--rc-paper-raised);
+  font-size: var(--rc-text-xs);
+  font-weight: 700;
+}
+.rc-callout--info {
+  background: var(--rc-blue-tint);
+}
+.rc-callout--ok {
+  background: var(--rc-ok-tint);
+}
+.rc-callout--warn {
+  background: var(--rc-warn-tint);
+}
+.rc-callout--danger {
+  background: var(--rc-bad-tint);
+}
+.rc-callout--sample {
+  background: var(--rc-paper-sunk);
+}
+
+/* ------------------------------------------------------------------- toggle */
+.rc-toggle {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--rc-space-1) var(--rc-space-3);
+  align-items: start;
+  cursor: pointer;
+}
+.rc-toggle input {
+  appearance: none;
+  position: relative;
+  width: 40px;
+  height: 24px;
+  margin: 0;
+  border-radius: var(--rc-radius-pill);
+  background: var(--rc-line-strong);
+  cursor: pointer;
+  transition: background var(--rc-fast) var(--rc-ease);
+}
+.rc-toggle input::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform var(--rc-fast) var(--rc-ease);
+}
+.rc-toggle input:checked {
+  background: var(--rc-pcb);
+}
+.rc-toggle input:checked::after {
+  transform: translateX(16px);
+}
+.rc-toggle__label {
+  font-weight: 700;
+}
+.rc-toggle__desc {
+  grid-column: 2;
+  color: var(--rc-ink-2);
+  font-size: var(--rc-text-s);
+}
+
+/* --------------------------------------------------------------------- tabs */
+.rc-tabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--rc-radius-m);
+  background: var(--rc-paper-sunk);
+}
+.rc-tabs__tab {
+  min-height: 34px;
+  padding: 0 var(--rc-space-3);
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-size: var(--rc-text-s);
+  font-weight: 700;
+  color: var(--rc-ink-2);
+  cursor: pointer;
+}
+.rc-tabs__tab[aria-selected='true'] {
+  background: var(--rc-paper-raised);
+  color: var(--rc-ink);
+  box-shadow: var(--rc-shadow-1);
+}
+.rc-tabs--bench {
+  background: var(--rc-bench-2);
+}
+.rc-tabs--bench .rc-tabs__tab {
+  color: var(--rc-bench-text-2);
+}
+.rc-tabs--bench .rc-tabs__tab[aria-selected='true'] {
+  background: var(--rc-bench-line);
+  color: var(--rc-bench-text);
+}
+
+/* -------------------------------------------------------------- number field */
+.rc-field {
+  display: grid;
+  gap: var(--rc-space-1);
+}
+.rc-field__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rc-space-2);
+}
+.rc-field__label {
+  font-size: var(--rc-text-s);
+  font-weight: 700;
+}
+.rc-field__control {
+  display: flex;
+  align-items: stretch;
+  border: 1.5px solid var(--rc-line-strong);
+  border-radius: var(--rc-radius-s);
+  background: #fff;
+  overflow: hidden;
+}
+.rc-field__control:focus-within {
+  border-color: var(--rc-signal);
+  box-shadow: 0 0 0 3px var(--rc-signal-tint);
+}
+.rc-field__control input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-family: var(--rc-font-mono);
+  font-size: var(--rc-text-m);
+}
+.rc-field__unit {
+  display: grid;
+  place-items: center;
+  padding: 0 10px;
+  background: var(--rc-paper-sunk);
+  color: var(--rc-ink-2);
+  font-family: var(--rc-font-mono);
+  font-size: var(--rc-text-s);
+}
+.rc-field__help {
+  color: var(--rc-ink-2);
+  font-size: var(--rc-text-xs);
+}
+.rc-field--approx .rc-field__control {
+  border-style: dashed;
+  border-color: var(--rc-approx);
+}
+.rc-field--measured .rc-field__control {
+  border-color: var(--rc-measured);
+}
+.rc-field--invalid .rc-field__control {
+  border-color: var(--rc-bad);
+}
+
+/* ------------------------------------------------------------------ spinner */
+.rc-spinner {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: rc-spin 0.8s linear infinite;
+  vertical-align: -0.15em;
+}
+@keyframes rc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --------------------------------------------------------------- empty state */
+.rc-empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--rc-space-3);
+  padding: var(--rc-space-6);
+  border: 1px solid var(--rc-line);
+  border-radius: var(--rc-radius-l);
+  background: var(--rc-paper-raised);
+  color: var(--rc-ink-2);
+}
+
+/* ---------------------------------------------------------- trace divider */
+/* A circuit-trace rule: a line with solder pads at each end. */
+.rc-trace {
+  height: 10px;
+  margin: var(--rc-space-5) 0;
+  background:
+    radial-gradient(circle, transparent 2.5px, var(--rc-line-strong) 3px 5px, transparent 5.5px) left / 10px 10px
+      no-repeat,
+    radial-gradient(circle, transparent 2.5px, var(--rc-line-strong) 3px 5px, transparent 5.5px) right / 10px 10px
+      no-repeat,
+    linear-gradient(var(--rc-line-strong), var(--rc-line-strong)) center / calc(100% - 20px) 2px no-repeat;
+}
