@@ -1,159 +1,131 @@
 
-# ReCircuit
+# ReCircuit 
 
-**Give old electronics a second life.**
+**Know what's inside. Reuse what you can. Recycle the rest.**
 
-ReCircuit is an AI-powered e-waste recovery and community reuse platform that helps people discover what their discarded electronics can become.
+ReCircuit is an AI-powered electronics reuse and e-waste awareness platform that helps people understand what is inside their unwanted electronics, identify components that may still be useful, and find appropriate places to responsibly dispose of the rest.
 
-Instead of treating every broken or unwanted device as waste, ReCircuit helps users identify reusable components, test whether they still work, discover projects they can build with recovered parts, and connect remaining electronics with local recycling facilities.
-
-**Scan it. Test it. Rebuild it. Put it to use.**
+Using Google's Gemini AI, ReCircuit analyzes electronic devices, identifies their components, and provides guidance on what may be worth recovering and what should be recycled or handled through specialized disposal services.
 
 ---
 
 ## The Problem
 
-Electronic waste is one of the fastest-growing waste streams in the world. Many discarded devices still contain functional components that could be reused in other applications, but identifying, testing, and repurposing those components can be difficult.
+Electronic waste is a growing environmental challenge. Many discarded devices contain components that may still be useful, but people often do not know what those components are, what they do, or whether they can be recovered.
 
-At the same time, schools, makerspaces, community organizations, and local facilities often have useful projects that could benefit from recovered electronics.
+As a result, potentially reusable electronics are often thrown away alongside components that require proper recycling or disposal.
 
-ReCircuit aims to connect these two sides of the problem.
+ReCircuit aims to make this process easier by helping people understand their electronics and make more informed decisions about reuse and responsible disposal.
 
-## What ReCircuit Does
+## Supporting Sustainable Cities
 
-ReCircuit takes users through a complete electronics recovery and reuse workflow.
+ReCircuit can help cities move toward a more sustainable, circular economy by making electronics reuse and responsible disposal easier for residents.
 
-### 1. Scan: Understand what you have
+By helping people identify components that may still be useful and find appropriate e-waste collection locations, ReCircuit encourages less unnecessary waste, better resource recovery, and more responsible recycling habits.
 
-Use your camera or upload a photograph of an electronic device. ReCircuit uses Google's Gemini AI to identify the device, recognize visible components, and explain their potential functions.
+Rather than treating unwanted electronics as garbage, cities can encourage residents to see them as valuable resources that may have a second life. This supports broader municipal sustainability goals by promoting reuse, reducing improper e-waste disposal, and improving public awareness of responsible electronics recycling.
 
-- Identify electronic devices and visible components.
-- Explore what individual components do.
-- Understand which components may be worth recovering.
-- View additional components that are likely inside the device.
-- Receive appropriate collection guidance for devices requiring hazardous disassembly.
+---
 
-### 2. Test: Verify what still works
+## How It Works
 
-Identifying a component is only the beginning. ReCircuit helps users verify whether recovered components are functional.
+### 1. Scan Your Device
 
-The testing interface provides interactive checks for supported components, allowing users to record their results and save working components to a reusable inventory.
+Upload a photograph or use your camera to scan an electronic device.
 
-Our demonstration uses a USB mouse:
+ReCircuit uses Google's Gemini AI to analyze the image and identify the device.
 
-- Test the scroll wheel using five on-screen targets.
-- Verify that the physical input registers correctly.
-- Optionally test mouse clicks.
-- Save successful test results to inventory.
+The scan can help identify:
 
-### 3. Build: Discover what you can create
+- Device type.
+- Manufacturer and model, when recognizable.
+- Visible electronic components.
+- Components that are likely to be present inside the device.
+- The general purpose and function of identified components.
 
-ReCircuit turns recovered components into potential building materials.
+Recognized components can be highlighted with bounding boxes, making it easier to understand the different parts of a device.
 
-Based on the user's inventory, ReCircuit recommends up to three projects, considering:
+### 2. Understand Its Components
 
-- Available recovered components.
-- Additional materials required.
-- Estimated material costs.
-- Required tools.
-- Build time and difficulty.
-- Local community applications.
-- A way to verify that the finished project works.
+After scanning, ReCircuit provides a breakdown of the device and its components.
 
-Users can also apply practical constraints:
+Users can explore individual components, learn what they do, and understand their potential value for reuse.
 
-- No soldering.
-- No 3D printer.
-- Only use components already owned.
+The analysis distinguishes between components identified directly from the uploaded image and components inferred to be inside the device.
 
-### 4. Workbench: Design and customize
+### 3. Determine What Can Be Reused or Disposed Of
 
-Turn a project idea into something you can actually build.
+Not every component should be treated the same way.
 
-ReCircuit includes an interactive 3D workbench that lets users explore project assemblies, follow construction steps, and customize designs.
+ReCircuit helps users understand which parts may be suitable for recovery and which should be sent through appropriate recycling or disposal channels.
 
-Features include:
+The analysis considers:
 
-- Interactive 3D models with exploded views.
-- Step-by-step assembly guidance.
-- Component highlighting and parts lists.
+- **Potentially reusable components:** Parts that may be worth recovering for another use.
+- **Components for recycling:** Parts that are unsuitable for reuse and should be handled through an appropriate e-waste facility.
+- **Potentially hazardous components:** Items that may require specialized handling and should not be casually dismantled or discarded.
 
-**Hands-free interaction:** Use MediaPipe hand tracking to orbit, pan, and zoom around the 3D model using hand gestures.
+The goal is to help users recover useful electronics while ensuring that unsuitable or potentially hazardous materials are handled responsibly.
 
-### 5. City: Connect reuse with community needs
+AI-generated recommendations are suggestions, not guarantees that a component is functional or safe to remove.
 
-ReCircuit extends beyond individual projects by connecting recovered electronics with potential community applications.
+### 4. Find E-Waste Collection Locations
 
-The Oakville-based interactive map includes three main layers:
+For electronics and components that cannot be reused, ReCircuit helps users find nearby e-waste collection and recycling locations.
 
-- **Community applications:** Explore potential locations and uses for completed projects.
-- **Build and test locations:** Find places where projects could be developed or demonstrated.
-- **E-waste collection:** Find local facilities and collection points for electronics that cannot be reused.
+Using Google Maps, users can explore suggested drop-off locations and find potential facilities where they can responsibly dispose of their unwanted electronics.
 
-ReCircuit also includes a reverse discovery mode. Instead of starting with an electronic component, users can start with a community need and discover what recovered materials could help address it.
+This gives users a practical next step after scanning their device: finding an appropriate place to take their electronic waste.
 
-Venue information includes source links to help users verify details.
-
-### 6. Demo: Put the entire process together
-
-The demonstration interface brings the entire workflow together.
-
-Using the recovered USB mouse assembly, users can control an interactive Oakville map with the physical scroll wheel.
-
-The demonstration connects:
-
-1. The original scanned device.
-2. The identified and tested component.
-3. The customized 3D housing.
-4. The completed physical input device.
-5. A potential real-world community application.
-
-It demonstrates how an otherwise discarded electronic device can become something useful again.
+Collection policies vary between facilities. Users should confirm accepted materials, operating hours, and drop-off requirements before visiting.
 
 ---
 
 ## Technology Stack
 
-ReCircuit combines AI, computer vision, 3D modeling, and interactive mapping into one application.
-
 | Component | Technology |
 |---|---|
 | Frontend | React 19, TypeScript |
-| Build tooling | Vite |
+| Build Tool | Vite |
 | Backend | Python, FastAPI |
-| AI and vision | Google Gemini API |
-| 3D visualization | React Three Fiber |
-| 3D geometry | manifold3d |
-| Mapping | MapLibre GL |
-| Map tiles | OpenFreeMap |
-| Hand tracking | MediaPipe Hand Landmarker |
-| State management | Zustand |
-| Database | SQLite |
-| CAD exports | Binary STL, SVG |
+| AI and Image Analysis | Google Gemini API |
+| AI Integration | Google GenAI SDK |
+| Mapping and Location Discovery | Google Maps |
+| Data Storage | SQLite |
+| Data Formats | JSON |
 
-### Architecture
+## Project Structure
 
-**Frontend (`frontend/`)**
+```text
+ReCircuit/
+├── frontend/
+│   ├── src/
+│   └── public/
+├── backend/
+│   ├── app/
+│   │   ├── models.py
+│   │   └── services/
+│   └── data/
+├── docs/
+│   └── SPEC.md
+└── dev.sh
+```
 
-The React application handles the user interface, interactive 3D workbench, mapping, camera interactions, and local session state.
+### Frontend
 
-**Backend (`backend/`)**
+The React frontend handles the user interface, device scanning experience, component information, and presentation of disposal locations.
 
-The FastAPI application handles API requests, AI-powered image analysis, project recommendations, inventory operations, and geometry generation.
+### Backend
 
-**Geometry (`backend/app/services/geometry/`)**
+The FastAPI backend handles API requests, AI-powered image analysis, and communication between the frontend and external services.
 
-The geometry service generates customizable 3D cradle designs using manifold3d and exports watertight STL models and 1:1 SVG cardboard templates.
+### AI Image Analysis
 
-**Data (`backend/data/`)**
+The backend uses Google's Gemini API to analyze uploaded device images and return structured identification results.
 
-Contains curated component, device, project, and Oakville venue information.
+### Data Storage
 
-**Database (`backend/data/runtime/`)**
-
-Stores component inventory and test results using SQLite.
-
-Additional development documentation is available in `docs/SPEC.md`.
+Device, component, and related reference information is stored in JSON files. SQLite is used for runtime data storage.
 
 ---
 
@@ -161,22 +133,21 @@ Additional development documentation is available in `docs/SPEC.md`.
 
 ### Requirements
 
-- Python environment managed with [uv](https://docs.astral.sh/uv/).
-- Node.js 22.22 or newer.
-- npm.
-- A Google Gemini API key for AI-powered scanning (optional).
-- Internet connection for online map tiles and external AI services.
+- Python
+- [uv](https://docs.astral.sh/uv/)
+- [Node.js](https://nodejs.org/) 22.22 or newer
+- npm
+- A Google Gemini API key for AI-powered scanning
+- Internet access for external services and location information
 
-### Installation
-
-Clone the repository:
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Aaru1801/recircuit.git
 cd recircuit
 ```
 
-Install backend dependencies:
+### 2. Install Backend Dependencies
 
 ```bash
 cd backend
@@ -184,7 +155,7 @@ uv sync
 cd ..
 ```
 
-Install frontend dependencies:
+### 3. Install Frontend Dependencies
 
 ```bash
 cd frontend
@@ -192,7 +163,7 @@ npm install
 cd ..
 ```
 
-### Start the application
+### 4. Run the Application
 
 From the repository root, run:
 
@@ -200,147 +171,62 @@ From the repository root, run:
 ./dev.sh
 ```
 
-This starts:
+This starts the frontend and backend development servers.
 
-- FastAPI backend at `http://localhost:8000`
-- Vite frontend at `http://localhost:5173`
+| Service | Address |
+|---|---|
+| Frontend | http://localhost:5173 |
+| Backend | http://localhost:8000 |
 
-Open the frontend in your browser:
+Open the application in your browser:
 
 **http://localhost:5173**
 
-Vite automatically proxies `/api` requests to the backend.
-
 ---
 
-## AI Configuration
+## Gemini API Configuration
 
-ReCircuit uses Google's Gemini API to analyze uploaded electronics and identify visible components.
+ReCircuit uses Google's Gemini API for AI-powered device and component identification.
 
-To enable AI-powered scanning, create a `.env` file in the backend directory:
+To configure the API, copy the example environment file:
 
 ```bash
 cp backend/.env.example backend/.env
 ```
 
-Add your Google AI Studio API key:
+Add your API key:
 
 ```env
 GEMINI_API_KEY=your_api_key_here
 ```
 
-Restart the backend after making changes.
+Restart the backend after updating the environment file.
 
-The application uses `gemini-4-hydrogen` by default. You can override the model using:
+The application uses `gemini-4-hydrogen` by default. You can override the model configuration using:
 
 ```env
 GEMINI_MODEL=your_model_name
 GEMINI_FALLBACK_MODEL=gemini-flash-latest
 ```
 
-**Running without an API key**
+### Running Without an API Key
 
-ReCircuit can still be explored without a Gemini API key.
+The bundled sample scan can be used without a Gemini API key.
 
-Users can:
-
-- Try the bundled sample scan.
-- Upload a photograph and manually select the device type.
-- Explore the testing, building, workbench, and city features.
+However, AI-powered image analysis requires a valid API key.
 
 ---
 
-## Running in One-Server Mode
+## Testing
 
-For demonstrations and deployments where the frontend and backend should run from one server:
-
-Build the frontend:
-
-```bash
-cd frontend
-npm run build
-cd ..
-```
-
-Start FastAPI:
-
-```bash
-cd backend
-uv run uvicorn app.main:app --host 0.0.0.0 --port 8000
-```
-
-Open:
-
-`http://localhost:8000`
-
-Other devices on the same Wi-Fi network can access the application using:
-
-`http://<laptop-ip>:8000`
-
-Photo uploads work from mobile devices using the browser's camera upload interface.
-
-**Note:** Live camera preview requires HTTPS or localhost.
-
----
-
-## Interactive 3D Workbench Controls
-
-The Workbench supports mouse, touch, keyboard, and optional hand tracking.
-
-### Mouse and keyboard
-
-| Input | Action |
-|---|---|
-| Mouse drag | Orbit |
-| Mouse wheel | Zoom |
-| Shift + drag | Pan |
-| Arrow keys | Orbit |
-| Shift + arrow keys | Pan |
-| + / - | Zoom |
-
-### Touch
-
-- One finger: Orbit.
-- Two fingers: Zoom and pan.
-
-### Hand tracking
-
-1. Open **Workbench**.
-2. Select **Enable camera**.
-3. Show one or two open hands.
-4. Pinch your thumb and index finger to activate control.
-
-**One hand:**
-
-- Move sideways to orbit.
-- Move vertically to tilt.
-
-**Two hands:**
-
-- Move hands apart to zoom in.
-- Bring hands together to zoom out.
-- Move both hands together to pan.
-
-Release the pinch to stop controlling the model.
-
-Hand tracking runs locally in the browser on localhost or HTTPS.
-
-The bundled hand-tracking model is distributed under the [Apache License 2.0](https://github.com/Aaru1801/recircuit/blob/main/frontend/public/models/LICENSE).
-
-Model information: [MediaPipe Hand Landmarker](https://huggingface.co/litert-community/MediaPipe-HandLandmarker-Full)
-
----
-
-## Running Tests
-
-Backend tests:
+### Backend Tests
 
 ```bash
 cd backend
 uv run pytest -q
 ```
 
-Frontend production build and lint checks:
+### Frontend Build and Lint
 
 ```bash
 cd frontend
@@ -350,28 +236,19 @@ npx oxlint
 
 ---
 
-## Responsible Reuse & Data Accuracy
+## Responsible Electronics Reuse
 
-ReCircuit is designed to encourage responsible electronics reuse rather than unsafe disassembly or unsupported claims.
+ReCircuit is designed to encourage responsible electronics reuse and recycling.
 
-We follow several principles:
+A few important considerations:
 
-- **Safety first:** Devices involving potentially hazardous disassembly, including lithium batteries, mains-powered components, and CRT displays, are directed toward appropriate collection pathways.
-- **Verified functionality:** Components should be tested before being treated as working inventory.
-- **Transparent recommendations:** AI-generated identifications and project suggestions are recommendations, not guarantees.
-- **Honest community applications:** Suggested applications are labelled as potential uses. No venue is represented as having requested or approved a device unless a cited source supports that claim.
-- **Source-backed information:** Venue information includes source links and the date it was checked.
-- **Clearly identified examples:** Community requests in the reverse discovery view are labelled as sample requests rather than actual requests from organizations.
+- **Safety first:** Some electronics contain hazardous materials or components that require specialized handling. Do not attempt to dismantle potentially hazardous devices based solely on AI-generated guidance.
+- **Verify component information:** AI identification may be inaccurate. Confirm important component details before attempting to recover or reuse anything.
+- **Reuse responsibly:** Identifying a component does not guarantee that it is functional or safe to reuse. Further inspection and appropriate testing may be necessary.
+- **Dispose of electronics properly:** Components that cannot be reused should be taken to an appropriate collection or recycling facility.
+- **Check facility requirements:** Accepted items, drop-off policies, and operating hours can change. Confirm these details with the facility before visiting.
 
-Hours, collection policies, and accepted electronics can change. Always verify information with the facility before visiting.
-
----
-
-## Project Demonstration
-
-Our hackathon demonstration follows one recovered USB mouse through the entire ReCircuit workflow.
-
-The program identified the mouse, broke it down into an exploded view for further insights/navigation, and then suggested what the user could keep and discard safely.
+ReCircuit is intended as an informational tool and does not replace professional electronics assessment or certified recycling services.
 
 ---
 
@@ -382,3 +259,5 @@ The program identified the mouse, broke it down into an exploded view for furthe
 **Project:** ReCircuit
 
 **Repository:** [github.com/Aaru1801/recircuit](https://github.com/Aaru1801/recircuit)
+
+ReCircuit explores how AI can make electronics reuse and responsible e-waste disposal more accessible, helping people understand what they have before throwing it away.
