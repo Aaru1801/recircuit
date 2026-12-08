@@ -1,6 +1,9 @@
 
 # ReCircuit 
 
+<img width="674" height="573" alt="image" src="https://github.com/user-attachments/assets/59a0c749-52b7-44e3-8889-7698722468c7" />
+
+
 **Know what's inside. Reuse what you can. Recycle the rest.**
 
 ReCircuit is an AI-powered electronics reuse and e-waste awareness platform that helps people understand what is inside their unwanted electronics, identify components that may still be useful, and find appropriate places to responsibly dispose of the rest.
